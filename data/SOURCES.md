@@ -6,6 +6,7 @@ Data files are not committed. `python scripts/kabul_lights.py` and `python scrip
 |---|---|---|---|
 | NASA Black Marble VNP46A2, Collection 2 (Suomi NPP VIIRS, daily, ~500 m) | `NASA/VIIRS/002/VNP46A2` | Nighttime radiance, band `DNB_BRDF_Corrected_NTL`, plus `Mandatory_Quality_Flag`, `QF_Cloud_Mask`, `Snow_Flag` | NASA open data, no restrictions |
 | GHSL Degree of Urbanisation (SMOD), epoch 2020, release P2023A | `JRC/GHSL/P2023A/GHS_SMOD_V2-0` | Kabul urban area (class 30, urban centre) | European Commission JRC, CC BY 4.0 |
+| NASA Black Marble VJ146A2, Collection 2 (NOAA-20 VIIRS, daily, ~500 m, from 2018-01) | `NASA/VIIRS/002/VJ146A2` | Second, independent sensor for the drift check | NASA open data, no restrictions |
 | GHSL built-up surface, epoch 2020, release P2023A (100 m) | `JRC/GHSL/P2023A/GHS_BUILT_S` | Settled-pixel mask (built fraction ≥ 2/5/10% of a VIIRS pixel) | European Commission JRC, CC BY 4.0 |
 | GHSL Degree of Urbanisation (SMOD) class 11, epoch 2020 | `JRC/GHSL/P2023A/GHS_SMOD_V2-0` | Uninhabited pixels in the desert background boxes | European Commission JRC, CC BY 4.0 |
 | FAO GAUL 2025, level 1 | `FAO/GAUL/2025/level1` | Kabul province boundary | FAO terms; see the Earth Engine catalog page |
@@ -46,4 +47,7 @@ Note: the Kabul-only series uses the FAO GAUL 2025 boundary for Kabul province. 
 | `data/processed/provinces_settled_monthly.csv` | province, built_threshold, month, sum, mean, coverage, low_coverage (settled pixels only) |
 | `data/processed/provinces_settled_area.csv` | Settled pixels and km² per province and threshold |
 | `data/processed/provinces_settled_change.csv`, `provinces_settled_yoy.csv` | Settled-area comparisons (5% main; 2% and 10% sensitivity columns) |
-| `out/provinces_change_map_settled.png`, `out/provinces_change_bars_settled.png` | Settled-area figures |
+| `data/raw/ee_cache/provinces_settled_noaa20/`, `background_noaa20.json`, `stable_sites/` | NOAA-20 settled stats, NOAA-20 background, city-core series (both sensors) |
+| `data/processed/provinces_settled_change_two_satellites.csv` | Per province: both sensors' % and absolute change with 95% CI, share of national added light, ratio trend, category |
+| `data/processed/drift_national_ratio_monthly.csv`, `drift_summary.csv` | Cross-sensor ratio series and drift summary |
+| `out/provinces_change_map_settled.png`, `out/provinces_change_bars_settled.png` | 4-category map; % and absolute change bars (both sensors) |

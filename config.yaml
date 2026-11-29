@@ -81,3 +81,21 @@ settled:
   main_threshold: 0.05
   min_pixels: 20                   # fewer settled pixels -> too_small
   cache_dir: data/raw/ee_cache/provinces_settled
+
+# Second satellite for the drift check (scripts/drift_check.py). Same product
+# family, same bands and QA layout, independent sensor (NOAA-20 vs Suomi NPP).
+noaa20:
+  collection: NASA/VIIRS/002/VJ146A2
+  start: "2018-01"
+  settled_cache_dir: data/raw/ee_cache/provinces_settled_noaa20
+  background_cache_file: data/raw/ee_cache/background_noaa20.json
+
+# Stable sites for the drift check: mature city cores outside Afghanistan
+# (supporting evidence only: cities do change). Circle radius in metres.
+stable_sites:
+  radius_m: 5000
+  cache_dir: data/raw/ee_cache/stable_sites
+  sites:
+    tashkent: [69.2797, 41.3111]
+    mashhad: [59.6062, 36.2972]
+    dushanbe: [68.7870, 38.5598]

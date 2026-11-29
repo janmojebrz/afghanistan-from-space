@@ -92,6 +92,23 @@ Whole-province means mix a few lit towns with huge dark areas, so the signal is 
 
 Outputs: `data/processed/provinces_settled_{monthly,area,change,yoy}.csv`, `out/provinces_change_{map,bars}_settled.png`.
 
+### Two-satellite check and classification
+
+```bash
+python scripts/drift_check.py             # NOAA-20 from 2018 (fetches what is not cached), stable sites, categories, figures
+python scripts/drift_check.py --offline
+```
+
+**Classification rule.** Each province is measured twice, independently: once with Suomi NPP (`NASA/VIIRS/002/VNP46A2`) and once with NOAA-20 (`NASA/VIIRS/002/VJ146A2`). Both use the same pipeline: settled pixels only (GHSL 2020 built-up ≥ 5% of the pixel), each satellite's own monthly dark-sky background subtracted, and Aug 2020–Jul 2021 compared with the latest 12 complete months on calendar months clean in both windows.
+- **Not measurable:** fewer than 20 settled pixels, fewer than 9 paired clean months, or a baseline lit signal below 0.1 nW/cm²/sr, on either satellite.
+- **Measurable brighter:** the 95% bootstrap intervals of both satellites lie entirely above zero.
+- **Measurable darker:** the 95% bootstrap intervals of both satellites lie entirely below zero.
+- **No clear change:** everything else, including provinces where the two satellites disagree.
+
+Percent changes are reported alongside the absolute change in light, so dim provinces with large percentages do not dominate. The absolute change is the added background-adjusted radiance (nW/cm²/sr) and the added total light (× settled km²), with each province's share of the national added light.
+
+**Drift test.** The two VIIRS instruments are calibrated separately. If one drifted, the monthly ratio Suomi NPP / NOAA-20 over the same settled pixels would trend. We fit a linear trend to the annual mean of the log ratio, 2018–2026, and convert it to the drift implied over the comparison window. As supporting checks we also track the cross-sensor ratio for the lit cores of three mature cities outside Afghanistan (Tashkent, Mashhad, Dushanbe; 5 km radius) and the difference in desert background between the two sensors.
+
 ## Repository layout
 
 ```
@@ -104,9 +121,13 @@ pipeline/              reusable code
   background.py        monthly dark-sky (airglow) background over uninhabited desert
   change.py            baseline vs latest 12 months, year-over-year (background-adjusted)
   settled.py           settled-area variant (GHSL built-up mask, 3 thresholds in one pass)
+  satellites.py        NOAA-20 configuration view
+  stable_sites.py      city-core series for the drift check
+  drift.py             cross-sensor ratio trend, national CI, classification
   plotting.py          charts
 scripts/kabul_lights.py  Kabul entry point
 scripts/provinces.py     all-provinces entry point
+scripts/drift_check.py   two-satellite drift check and categories
 data/                  raw and processed data (not committed; see data/SOURCES.md)
 out/                   charts (not committed)
 notebooks/ web/ paper/ (to come)
@@ -135,6 +156,7 @@ notebooks/ web/ paper/ (to come)
 
 ## Data sources
 
+- **NASA Black Marble VJ146A2, Collection 2** (NOAA-20 VIIRS, daily, from Jan 2018): `NASA/VIIRS/002/VJ146A2`, used for the drift check.
 - **NASA Black Marble VNP46A2, Collection 2** (Suomi NPP VIIRS Day/Night Band, daily, ~500 m), accessed through Google Earth Engine as **`NASA/VIIRS/002/VNP46A2`**. Román, M. O., et al. (2018), *NASA's Black Marble nighttime lights product suite*, Remote Sensing of Environment 210, 113–143.
 - **GHSL Degree of Urbanisation (SMOD)**, epoch 2020: `JRC/GHSL/P2023A/GHS_SMOD_V2-0`, and **GHSL built-up surface**, epoch 2020: `JRC/GHSL/P2023A/GHS_BUILT_S` (European Commission, Joint Research Centre).
 - **FAO GAUL 2025**, level 1: `FAO/GAUL/2025/level1`.

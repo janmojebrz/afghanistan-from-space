@@ -198,3 +198,127 @@ def province_bars(summary, national, windows, path: str, min_signal: float = 0.1
     fig.subplots_adjust(left=0.17, right=0.97, top=0.95, bottom=0.11)
     fig.savefig(path, dpi=200)
     plt.close(fig)
+
+
+# --------------------------------------------------------------------------- #
+# Two-satellite category figures
+# --------------------------------------------------------------------------- #
+CATEGORY_COLORS = {
+    "measurable brighter": "#2a78d6",
+    "measurable darker": "#eb6834",
+    "no clear change": "#a3a29d",
+    "not measurable": "#e6e5e1",
+}
+
+
+def _category_note(windows, threshold):
+    return ("Sources: NASA Black Marble VNP46A2 (Suomi NPP) and VJ146A2 (NOAA-20), Collection 2, via Google Earth Engine; "
+            "geoBoundaries gbOpen AFG ADM1; GHSL 2020 built-up.\nSettled pixels only (built-up ≥ "
+            f"{threshold:.0%}), monthly dark-sky background subtracted per satellite, {windows['baseline_label']} vs "
+            f"{windows['post_label']} on calendar months clean in both windows.\nBrighter/darker only when the 95% "
+            "intervals of both satellites exclude zero.")
+
+
+def category_map(g, cls, windows, threshold, path: str):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.patheffects as pe
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+
+    d = g.merge(cls[["province", "category", "pct_change_snpp"]], on="province", how="left")
+    fig, ax = plt.subplots(figsize=(11, 8.6))
+    for cat, color in CATEGORY_COLORS.items():
+        sub = d[d["category"] == cat]
+        if len(sub):
+            sub.plot(ax=ax, facecolor=color, edgecolor="white", linewidth=0.8,
+                     hatch="////" if cat == "not measurable" else None)
+    nudge = {"Kapisa": (-0.12, 0.10), "Laghman": (0.12, -0.04)}
+    for _, r in d.iterrows():
+        pt = r.geometry.representative_point()
+        dx, dy = nudge.get(r["province"], (0, 0))
+        meas = r["category"] != "not measurable"
+        txt = f"{r['province']}\n{r['pct_change_snpp']:+.0f}%" if meas else r["province"]
+        ax.annotate(txt, (pt.x + dx, pt.y + dy), ha="center", va="center", fontsize=6.5,
+                    color=INK if meas else MUTED, fontweight="bold" if meas else "normal",
+                    path_effects=[pe.withStroke(linewidth=2, foreground="white")])
+    ax.set_axis_off()
+    ax.set_aspect(1 / 0.82)
+    counts = cls["category"].value_counts()
+    ax.legend(handles=[Patch(facecolor=c, edgecolor=MUTED, lw=0.5, hatch="////" if k == "not measurable" else None,
+                             label=f"{k[0].upper() + k[1:]} ({counts.get(k, 0)})")
+                       for k, c in CATEGORY_COLORS.items()],
+              loc="lower left", frameon=False, fontsize=9, title="Both satellites agree?", title_fontsize=9)
+    ax.set_title("Lights in settled areas: which provinces changed since the year before August 2021",
+                 loc="left", fontsize=13, fontweight="bold", color=INK)
+    fig.text(0.01, 0.01, _category_note(windows, threshold) + " Map labels: % change measured by Suomi NPP.",
+             fontsize=6.8, color=MUTED, va="bottom")
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.94, bottom=0.10)
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
+def category_bars(cls, national, windows, threshold, path: str):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    meas = cls[cls["category"] != "not measurable"].sort_values("pct_change_snpp")
+    nm = cls[cls["category"] == "not measurable"].sort_values("province", ascending=False)
+    rows = list(nm.itertuples()) + list(meas.itertuples())
+    n_nm = len(nm)
+    y = range(len(rows))
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 10.5), sharey=True, gridspec_kw={"width_ratios": [1.35, 1]})
+    for i, r in enumerate(rows):
+        color = CATEGORY_COLORS[r.category]
+        if r.category == "not measurable":
+            a1.text(0, i, "  not measurable", va="center", fontsize=8, color=MUTED)
+            continue
+        a1.barh(i, r.pct_change_snpp, color=color, height=0.62)
+        a1.plot([r.ci95_low_snpp, r.ci95_high_snpp], [i + 0.13, i + 0.13], color=INK, lw=1)
+        a1.plot([r.ci95_low_noaa20, r.ci95_high_noaa20], [i - 0.13, i - 0.13], color=INK, lw=1, ls=(0, (2, 1.2)))
+        a1.plot([r.pct_change_noaa20], [i - 0.13], marker="|", color=INK, ms=6)
+        hi = max(r.pct_change_snpp, r.ci95_high_snpp, r.ci95_high_noaa20)
+        lo = min(r.pct_change_snpp, r.ci95_low_snpp, r.ci95_low_noaa20)
+        v = r.pct_change_snpp
+        a1.text(hi + 6 if v >= 0 else lo - 6, i, f"{v:+.0f}%", va="center", ha="left" if v >= 0 else "right",
+                fontsize=8, color=INK)
+        a2.barh(i, r.lit_light_change_snpp, color=color, height=0.62)
+        lv = r.lit_light_change_snpp
+        a2.text(lv + (25 if lv >= 0 else -25), i, f"{lv:+,.0f}", va="center", ha="left" if lv >= 0 else "right",
+                fontsize=8, color=INK)
+    for ax in (a1, a2):
+        ax.axvline(0, color=INK, lw=0.8)
+        if n_nm:
+            ax.axhline(n_nm - 0.5, color=GRID, lw=1)
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+    a1.set_yticks(list(y), [r.province for r in rows], fontsize=9)
+    for t in a1.get_yticklabels()[:n_nm]:
+        t.set_color(MUTED)
+    a1.set_ylim(-0.7, len(rows) - 0.3)
+    xmax = max(max(r.ci95_high_snpp, r.ci95_high_noaa20) for r in rows if r.category != "not measurable")
+    xmin = min(min(r.ci95_low_snpp, r.ci95_low_noaa20) for r in rows if r.category != "not measurable")
+    a1.set_xlim(min(xmin, 0) * 1.15 - 45, xmax * 1.12 + 20)
+    lmax = max(r.lit_light_change_snpp for r in rows if r.category != "not measurable")
+    lmin = min(r.lit_light_change_snpp for r in rows if r.category != "not measurable")
+    a2.set_xlim(min(lmin, 0) * 1.35 - 150, lmax * 1.3)
+    a1.set_xlabel("% change (bar: Suomi NPP; solid line: its 95% interval;\ndashed line and tick: NOAA-20 interval "
+                  "and estimate)", color=INK, fontsize=9)
+    a2.set_xlabel("Added light, Suomi NPP (nW/cm²/sr × km² of settled area)", color=INK, fontsize=9)
+    a1.set_title("Percent change", loc="left", fontsize=10, color=INK)
+    a2.set_title("Absolute change: who adds the most light", loc="left", fontsize=10, color=INK)
+    fig.suptitle("Lights in settled areas by province, Suomi NPP vs NOAA-20", x=0.01, ha="left", fontsize=13,
+                 fontweight="bold", color=INK)
+    from matplotlib.patches import Patch
+    a2.legend(handles=[Patch(facecolor=c, label=k[0].upper() + k[1:]) for k, c in CATEGORY_COLORS.items()
+                       if k != "not measurable"], loc="lower right", frameon=False, fontsize=8)
+    fig.text(0.01, 0.005, _category_note(windows, threshold) +
+             f"  National: Suomi NPP {national['snpp']['pct_change']:+.0f}%, NOAA-20 {national['noaa20']['pct_change']:+.0f}%.",
+             fontsize=6.5, color=MUTED, va="bottom")
+    fig.subplots_adjust(left=0.11, right=0.98, top=0.93, bottom=0.11, wspace=0.05)
+    fig.savefig(path, dpi=200)
+    plt.close(fig)

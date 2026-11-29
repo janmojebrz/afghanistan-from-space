@@ -18,7 +18,7 @@ Outputs
 
 With --settled, also the settled-area variant (GHSL built-up pixels only):
   data/processed/provinces_settled_{monthly,area,change,yoy}.csv
-  out/provinces_change_map_settled.png, out/provinces_change_bars_settled.png
+  (settled figures come from scripts/drift_check.py, which adds the NOAA-20 check)
 """
 
 from __future__ import annotations
@@ -133,18 +133,14 @@ def run_settled(cfg, a, project, start, end, g, bg, proc, out):
     m_main = monthly[monthly["built_threshold"] == main].drop(columns="built_threshold")
     change.year_over_year(m_main, bg).to_csv(proc / "provinces_settled_yoy.csv", index=False)
 
-    plotting.province_map(g, summary, windows, pc["min_signal"], str(out / "provinces_change_map_settled.png"),
-                          settled=main, min_pixels=sc["min_pixels"])
-    plotting.province_bars(summary, national, windows, str(out / "provinces_change_bars_settled.png"),
-                           pc["min_signal"], settled=main, min_pixels=sc["min_pixels"])
+    # Settled figures (4 categories, both satellites) are made by scripts/drift_check.py.
 
     print(f"\n=== Settled areas (GHSL 2020 built-up >= {main:.0%} of pixel) ===")
     change.print_report(m_main, summary, national, windows, pc["min_signal"])
     print("Threshold sensitivity (national % / measurable provinces):")
     for t, (s_t, n_t, _) in results.items():
         print(f"  built >= {t:.0%}: national {n_t['pct_change']:+.1f}%, measurable {(s_t['status'] == 'ok').sum()}")
-    print(f"Wrote {proc}/provinces_settled_*.csv\nWrote {out}/provinces_change_map_settled.png, "
-          "provinces_change_bars_settled.png")
+    print(f"Wrote {proc}/provinces_settled_*.csv (figures: run scripts/drift_check.py)")
 
 
 if __name__ == "__main__":
