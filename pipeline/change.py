@@ -53,7 +53,9 @@ def _boot_ci(b: np.ndarray, p: np.ndarray, n_boot: int, seed: int = 0):
 
 def baseline_vs_post(monthly: pd.DataFrame, areas: pd.Series, background: pd.Series,
                      baseline: list[str], post_months: int, min_paired: int,
-                     min_signal: float, n_boot: int = 2000):
+                     min_signal: float, n_boot: int = 2000, too_small: list[str] | None = None):
+    """`areas` weights the national total (province area, or settled area for
+    the settled variant). Provinces in `too_small` get status too_small."""
     """Return (per-province summary incl. NATIONAL row, national dict, windows)."""
     all_months = sorted(monthly["month"].unique())
     post = all_months[-post_months:]
@@ -72,7 +74,9 @@ def baseline_vs_post(monthly: pd.DataFrame, areas: pd.Series, background: pd.Ser
         braw, praw = b.loc[paired, "clean_mean"], p.loc[paired, "clean_mean"]
         badj, padj = b.loc[paired, "clean_adj"], p.loc[paired, "clean_adj"]
         base_adj, post_adj = badj.mean(), padj.mean()
-        if n < min_paired:
+        if too_small and prov in too_small:
+            status = "too_small"
+        elif n < min_paired:
             status = "insufficient_data"
         elif base_adj < min_signal:
             status = "low_signal"
@@ -97,14 +101,14 @@ def baseline_vs_post(monthly: pd.DataFrame, areas: pd.Series, background: pd.Ser
         })
     s = pd.DataFrame(rows)
     s["rank_brightest"] = s["pct_change"].rank(ascending=False, method="min").astype("Int64")
-    order = {"ok": 0, "low_signal": 1, "insufficient_data": 2}
+    order = {"ok": 0, "low_signal": 1, "insufficient_data": 2, "too_small": 3}
     s = s.sort_values(["status", "pct_change"], key=lambda c: c.map(order) if c.name == "status" else -c,
                       na_position="last").reset_index(drop=True)
 
     # National: coverage-adjusted total lit radiance = Σ adjusted mean × area,
     # over every province with enough paired months (faint ones included:
     # their small lights add up, and their noise averages out in the total).
-    use = s[s["status"] != "insufficient_data"]
+    use = s[~s["status"].isin(["insufficient_data", "too_small"])]
     base_light = (use["baseline_mean_adj"] * use["area_km2"]).sum()
     post_light = (use["post_mean_adj"] * use["area_km2"]).sum()
     base_raw = (use["baseline_mean"] * use["area_km2"]).sum()
@@ -114,7 +118,7 @@ def baseline_vs_post(monthly: pd.DataFrame, areas: pd.Series, background: pd.Ser
         "pct_change": (post_light / base_light - 1) * 100,
         "pct_change_unadjusted": (post_raw / base_raw - 1) * 100,
         "n_provinces": len(use),
-        "excluded": s.loc[s["status"] == "insufficient_data", "province"].tolist(),
+        "excluded": s.loc[s["status"].isin(["insufficient_data", "too_small"]), "province"].tolist(),
         "excluded_area_share": 1 - use["area_km2"].sum() / s["area_km2"].sum(),
         "kabul_share_of_baseline_light": float(top.set_index("province").loc["Kabul", "w"] / base_light)
         if "Kabul" in top["province"].values else np.nan,
@@ -188,7 +192,8 @@ def print_report(monthly, summary, national, windows, min_signal):
     ls = summary[summary["status"] == "low_signal"]
     print(f"Low signal ({len(ls)}): brighter {(ls['abs_change_adj'] > 0).sum()}, "
           f"darker {(ls['abs_change_adj'] < 0).sum()} by sign of the absolute change")
-    print(f"Insufficient data: {(summary['status'] == 'insufficient_data').sum()}")
+    print(f"Insufficient data: {(summary['status'] == 'insufficient_data').sum()}"
+          + (f"; too small: {(summary['status'] == 'too_small').sum()}" if (summary['status'] == 'too_small').any() else ""))
     print(f"National, background-adjusted: {national['pct_change']:+.1f}% "
           f"({national['n_provinces']} provinces; Kabul = {national['kabul_share_of_baseline_light']:.0%} "
           f"of baseline lit radiance; excluding Kabul {national['pct_change_excl_kabul']:+.1f}%)")

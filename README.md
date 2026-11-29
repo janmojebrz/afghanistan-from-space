@@ -77,6 +77,21 @@ How the comparison works:
 - **Uncertainty:** 95% bootstrap intervals over the paired months.
 - **National:** Σ(adjusted mean × area) over all provinces with enough paired months. This total is sensitive to the background estimate: using one desert box or the other moves it between about +4% and +23%.
 
+### Settled areas only
+
+```bash
+python scripts/provinces.py --settled             # adds the settled-area variant (fetches only uncached months)
+python scripts/provinces.py --offline --settled   # rebuild from cache
+```
+
+Whole-province means mix a few lit towns with huge dark areas, so the signal is mostly noise and background. The settled variant measures the same composite only over **settled pixels**: those whose GHSL 2020 built-up surface (`JRC/GHSL/P2023A/GHS_BUILT_S`, 100 m) covers at least 5% of the VIIRS pixel. The mask is fixed, dates from before the study period, and is built from building footprints in imagery, not from lights.
+- **Same rules:** background subtraction, paired months, signal threshold and bootstrap intervals are the same as above. Coverage and `low_coverage` are computed over settled pixels.
+- **Small provinces:** a province with fewer than 20 settled pixels is `too_small`.
+- **Sensitivity:** 2% and 10% thresholds are computed in the same Earth Engine pass, as extra bands, and reported in `provinces_settled_change.csv`.
+- **Cost:** about 0.17 EECU-hours per month, or about 30 for the full period.
+
+Outputs: `data/processed/provinces_settled_{monthly,area,change,yoy}.csv`, `out/provinces_change_{map,bars}_settled.png`.
+
 ## Repository layout
 
 ```
@@ -88,6 +103,7 @@ pipeline/              reusable code
   provinces.py         34 provinces: boundaries, Earth Engine with per-month cache, tidy table
   background.py        monthly dark-sky (airglow) background over uninhabited desert
   change.py            baseline vs latest 12 months, year-over-year (background-adjusted)
+  settled.py           settled-area variant (GHSL built-up mask, 3 thresholds in one pass)
   plotting.py          charts
 scripts/kabul_lights.py  Kabul entry point
 scripts/provinces.py     all-provinces entry point
@@ -120,7 +136,7 @@ notebooks/ web/ paper/ (to come)
 ## Data sources
 
 - **NASA Black Marble VNP46A2, Collection 2** (Suomi NPP VIIRS Day/Night Band, daily, ~500 m), accessed through Google Earth Engine as **`NASA/VIIRS/002/VNP46A2`**. Román, M. O., et al. (2018), *NASA's Black Marble nighttime lights product suite*, Remote Sensing of Environment 210, 113–143.
-- **GHSL Degree of Urbanisation (SMOD)**, epoch 2020: `JRC/GHSL/P2023A/GHS_SMOD_V2-0` (European Commission, Joint Research Centre).
+- **GHSL Degree of Urbanisation (SMOD)**, epoch 2020: `JRC/GHSL/P2023A/GHS_SMOD_V2-0`, and **GHSL built-up surface**, epoch 2020: `JRC/GHSL/P2023A/GHS_BUILT_S` (European Commission, Joint Research Centre).
 - **FAO GAUL 2025**, level 1: `FAO/GAUL/2025/level1`.
 - **geoBoundaries gbOpen, Afghanistan ADM1** (34 provinces; build 02 Nov 2026, Public Domain): <https://www.geoboundaries.org/api/current/gbOpen/AFG/ADM1/>. Runfola, D. et al. (2020), *geoBoundaries: A global database of political administrative boundaries*, PLoS ONE 15(4): e0231866.
 

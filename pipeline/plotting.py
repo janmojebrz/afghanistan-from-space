@@ -69,10 +69,12 @@ INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 BRIGHTER, DIMMER, NEUTRAL, NODATA = "#2a78d6", "#c8402b", "#f0efec", "#dcdcd8"
 
 
-def _source_note(min_signal):
+def _source_note(min_signal, settled=None):
+    where = ("Mean radiance of quality-filtered nights" if settled is None else
+             f"Mean radiance over settled pixels only (GHSL 2020 built-up ≥ {settled:.0%} of the pixel)")
     return ("Source: NASA Black Marble VNP46A2 Collection 2 via Google Earth Engine; boundaries: geoBoundaries gbOpen "
-            "AFG ADM1. Mean radiance of quality-filtered nights minus the monthly\ndark-sky background (median over "
-            "uninhabited desert), compared on calendar months clean in both windows. Faint: baseline lit signal "
+            f"AFG ADM1. {where}\nminus the monthly dark-sky background (median over uninhabited desert), compared on "
+            "calendar months clean in both windows. Faint: baseline lit signal "
             f"< {min_signal} nW/cm²/sr, too close to noise for a % change.")
 
 
@@ -88,7 +90,7 @@ def _sym_limit(values) -> float:
     return math.ceil(max(vals) / 10) * 10 if vals else 10
 
 
-def province_map(g, summary, windows, min_signal, path: str):
+def province_map(g, summary, windows, min_signal, path: str, settled=None, min_pixels=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.patheffects as pe
@@ -103,15 +105,18 @@ def province_map(g, summary, windows, min_signal, path: str):
 
     fig, ax = plt.subplots(figsize=(11, 8.6))
     ok = d["status"] == "ok"
-    faint = d["status"] == "low_signal"
+    faint = d["status"].isin(["low_signal", "too_small"])
     nod = d["status"] == "insufficient_data"
     d[ok].plot(column="pct_change", cmap=cmap, norm=norm, ax=ax, edgecolor="white", linewidth=0.8)
     if faint.any():
         d[faint].plot(ax=ax, facecolor="#ecebe7", edgecolor="white", linewidth=0.8)
     if nod.any():
         d[nod].plot(ax=ax, facecolor=NODATA, edgecolor="white", linewidth=0.8, hatch="////")
+    nudge = {"Kapisa": (-0.12, 0.10), "Laghman": (0.12, -0.04)}  # small neighbours whose labels collide
     for _, r in d.iterrows():
         pt = r.geometry.representative_point()
+        dx, dy = nudge.get(r["province"], (0, 0))
+        pt = type(pt)(pt.x + dx, pt.y + dy)
         if r["status"] == "ok":
             txt, w = f"{r['province']}\n{r['pct_change']:+.0f}%", "bold"
         else:
@@ -125,19 +130,24 @@ def province_map(g, summary, windows, min_signal, path: str):
     cb.set_label(f"% change in background-adjusted mean radiance, {windows['baseline_label']} → "
                  f"{windows['post_label']}   (red = dimmer, blue = brighter)", color=INK)
     cb.outline.set_visible(False)
-    ax.legend(handles=[Patch(facecolor="#ecebe7", edgecolor=MUTED, lw=0.5, label="Too faint to measure"),
+    faint_label = "Too faint to measure" if settled is None else \
+        f"Too faint, or < {min_pixels} settled pixels"
+    ax.legend(handles=[Patch(facecolor="#ecebe7", edgecolor=MUTED, lw=0.5, label=faint_label),
                        Patch(facecolor=NODATA, edgecolor=MUTED, lw=0.5, hatch="////",
                              label="Insufficient clean months")],
               loc="lower left", frameon=False, fontsize=8)
-    ax.set_title("Afghanistan nighttime lights by province: change since the year before August 2021",
-                 loc="left", fontsize=13, fontweight="bold", color=INK)
-    fig.text(0.01, 0.01, _source_note(min_signal), fontsize=6.8, color=MUTED, va="bottom")
+    title = "Afghanistan nighttime lights by province: change since the year before August 2021"
+    if settled is not None:
+        title = "Lights in settled areas by province: change since the year before August 2021"
+    ax.set_title(title, loc="left", fontsize=13, fontweight="bold", color=INK)
+    fig.text(0.01, 0.01, _source_note(min_signal, settled), fontsize=6.8, color=MUTED, va="bottom")
     fig.subplots_adjust(left=0.02, right=0.98, top=0.95, bottom=0.10)
     fig.savefig(path, dpi=200)
     plt.close(fig)
 
 
-def province_bars(summary, national, windows, path: str, min_signal: float = 0.1):
+def province_bars(summary, national, windows, path: str, min_signal: float = 0.1, settled=None,
+                  min_pixels=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -152,7 +162,8 @@ def province_bars(summary, national, windows, path: str, min_signal: float = 0.1
 
     fig, ax = plt.subplots(figsize=(9, 10.5))
     for i, (_, r) in enumerate(other.iterrows()):
-        why = "too faint to measure" if r["status"] == "low_signal" else "insufficient clean months"
+        why = {"low_signal": "too faint to measure", "insufficient_data": "insufficient clean months",
+               "too_small": f"fewer than {min_pixels} settled pixels"}[r["status"]]
         ax.text(0, i, f"  {why}", va="center", fontsize=8, color=MUTED)
     for j, (_, r) in enumerate(ok.iterrows()):
         i = n_other + j
@@ -172,17 +183,18 @@ def province_bars(summary, national, windows, path: str, min_signal: float = 0.1
     for t in ax.get_yticklabels()[:n_other]:
         t.set_color(MUTED)
     ax.set_ylim(-0.7, len(labels) + 0.6)
-    neg = min(list(ok["ci95_low"]) + [0]) < 0 and min(vals + [0]) < 0
-    ax.set_xlim(-span * 1.3 if neg else -span * 0.15, span * 1.3)
+    lo = min(list(ok["ci95_low"]) + vals + [0])
+    ax.set_xlim(lo * 1.35 - span * 0.12 if min(vals + [0]) < 0 else -span * 0.15, span * 1.3)
     ax.set_xlabel(f"% change in background-adjusted mean radiance, {windows['baseline_label']} → "
                   f"{windows['post_label']}\n(bars: estimate; lines: 95% bootstrap interval)", color=INK)
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.tick_params(axis="y", length=0)
-    ax.set_title("Nighttime lights by province, ranked", loc="left", fontsize=13, fontweight="bold",
-                 color=INK, pad=14)
-    fig.text(0.01, 0.005, _source_note(min_signal), fontsize=6, color=MUTED, va="bottom")
+    title = "Nighttime lights by province, ranked" if settled is None else \
+        "Lights in settled areas by province, ranked"
+    ax.set_title(title, loc="left", fontsize=13, fontweight="bold", color=INK, pad=14)
+    fig.text(0.01, 0.005, _source_note(min_signal, settled), fontsize=6, color=MUTED, va="bottom")
     fig.subplots_adjust(left=0.17, right=0.97, top=0.95, bottom=0.11)
     fig.savefig(path, dpi=200)
     plt.close(fig)
