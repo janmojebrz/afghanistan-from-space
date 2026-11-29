@@ -1,12 +1,27 @@
 # Data sources
 
-Data files are not committed. `python scripts/kabul_lights.py` downloads and rebuilds them.
+Data files are not committed. `python scripts/kabul_lights.py` and `python scripts/provinces.py` download and rebuild them.
 
 | Source | Earth Engine ID | Used for | Licence / terms |
 |---|---|---|---|
 | NASA Black Marble VNP46A2, Collection 2 (Suomi NPP VIIRS, daily, ~500 m) | `NASA/VIIRS/002/VNP46A2` | Nighttime radiance, band `DNB_BRDF_Corrected_NTL`, plus `Mandatory_Quality_Flag`, `QF_Cloud_Mask`, `Snow_Flag` | NASA open data, no restrictions |
 | GHSL Degree of Urbanisation (SMOD), epoch 2020, release P2023A | `JRC/GHSL/P2023A/GHS_SMOD_V2-0` | Kabul urban area (class 30, urban centre) | European Commission JRC, CC BY 4.0 |
 | FAO GAUL 2025, level 1 | `FAO/GAUL/2025/level1` | Kabul province boundary | FAO terms; see the Earth Engine catalog page |
+| geoBoundaries gbOpen, Afghanistan ADM1 (34 provinces) | not in Earth Engine; downloaded file, sent to Earth Engine inline | Province boundaries for `scripts/provinces.py` | Public Domain (per geoBoundaries metadata) |
+
+## geoBoundaries Afghanistan ADM1
+
+- **Release:** gbOpen, boundary ID `AFG-ADM1-12653393`, build date 02 Nov 2026, boundary year represented 2007.
+- **Source:** Wikimedia, geoBoundaries (<https://en.wikipedia.org/wiki/Provinces_of_Afghanistan>).
+- **License:** Public Domain.
+- **API:** <https://www.geoboundaries.org/api/current/gbOpen/AFG/ADM1/>. The metadata JSON is saved next to the file.
+- **File:** `data/raw/boundaries/geoBoundaries-AFG-ADM1.geojson`, sha256 `32982f17a1c8562201f74fe71bd7600770f19b913d9a8d6407ab0674a81fa87b`, downloaded 29 Nov 2026. 34 features, about 4,000 vertices in total.
+- **Geometry:** the full geometry is used. It is small enough to send to Earth Engine without simplification.
+- **Name fix:** the source spells Ghazni as "Ghanzi"; `config.yaml` (`name_fixes`) corrects it.
+- **Areas:** province areas (km²) are computed from the full geometry in an equal-area projection (EPSG:6933).
+- **Download:** `scripts/provinces.py` downloads the file automatically if it is missing. The current API may serve a newer build; the sha256 is part of the cache key, so a changed file triggers a re-fetch.
+
+Note: the Kabul-only series uses the FAO GAUL 2025 boundary for Kabul province. The province series uses geoBoundaries. The two Kabul outlines differ slightly.
 
 ## Files the pipeline writes
 
@@ -15,4 +30,12 @@ Data files are not committed. `python scripts/kabul_lights.py` downloads and reb
 | `data/raw/kabul_lights_raw.csv` | Earth Engine response: one row per area and month, unprocessed |
 | `data/processed/kabul_lights_monthly.csv` | Cleaned monthly series with quality flags, year-over-year change, 12-month mean and index |
 | `data/processed/kabul_aoi.geojson` | Exact boundaries used for both areas |
-| `out/kabul_lights_trend.png` | Chart |
+| `out/kabul_lights_trend.png` | Kabul chart |
+| `data/raw/kabul_areas_km2.json` | Kabul area sizes, so `--offline` can rebuild without Earth Engine |
+| `data/raw/boundaries/` | geoBoundaries file + API metadata |
+| `data/raw/ee_cache/provinces/YYYY-MM.json` | Earth Engine results per month (all provinces); re-runs skip months already here |
+| `data/processed/provinces_monthly.csv` | province, month, sum, mean, coverage, low_coverage |
+| `data/processed/provinces_monthly_diagnostics.csv` | days of data, mean clean nights per pixel, area |
+| `data/processed/provinces_change.csv` | Baseline (Aug 2020–Jul 2021) vs latest 12 months, per province + national |
+| `data/processed/provinces_yoy.csv` | Year-over-year % change per province and month |
+| `out/provinces_change_map.png`, `out/provinces_change_bars.png` | Province figures |

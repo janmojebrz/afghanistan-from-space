@@ -1,6 +1,6 @@
 # Afghanistan from Space
 
-Afghanistan's economy has been hard to measure since August 2021, when the Taliban took power and much official data collection stopped. This project uses NASA's Black Marble nighttime-lights satellite data as an independent signal. It builds monthly, quality-filtered composites of nighttime radiance over Kabul (city and province) from April 2012 to the latest complete month, and tracks them against a 2019 baseline. Everything runs in Google Earth Engine from one config file, and every quality filter and area boundary is explicit, so results can be reproduced and checked.
+Afghanistan's economy has been hard to measure since August 2021, when the Taliban took power and much official data collection stopped. This project uses NASA's Black Marble nighttime-lights satellite data as an independent signal. It builds monthly, quality-filtered composites of nighttime radiance over Kabul (city and province) and all 34 provinces from April 2012 to the latest complete month, and tracks them against a 2019 baseline. Everything runs in Google Earth Engine from one config file, and every quality filter and area boundary is explicit, so results can be reproduced and checked.
 
 ![Kabul nighttime lights](https://raw.githubusercontent.com/janmojebrz/afghanistan-from-space/main/docs/kabul_lights_trend.png)
 
@@ -49,6 +49,34 @@ python scripts/kabul_lights.py --keep-snow --outdir out_snow                    
 
 Settings (dates, quality thresholds, area definitions) live in `config.yaml`.
 
+### All 34 provinces
+
+```bash
+python scripts/provinces.py              # fetches only months not yet cached, then tables + figures
+python scripts/provinces.py --offline    # rebuild tables + figures from the cache, no Earth Engine
+```
+
+The first run downloads the geoBoundaries province file and queries Earth Engine once per month for all 34 provinces at once. That is about 0.15 EECU-hours per month, roughly 26 EECU-hours for 2012-04 to 2026-10, well inside the free Community tier's 150 per month. Each month's result is cached in `data/raw/ee_cache/provinces/`, so later runs only fetch new months. The cache key includes the method settings and the boundary file's hash, so changing either triggers a re-fetch.
+
+Outputs:
+
+| File | Contents |
+|---|---|
+| `data/processed/provinces_monthly.csv` | `province, month, sum, mean, coverage, low_coverage` |
+| `data/processed/provinces_change.csv` | Baseline (Aug 2020–Jul 2021) vs latest 12 months: raw and background-adjusted means, % change with 95% CI, status, rank; national row |
+| `data/processed/background_monthly.csv` | Monthly dark-sky background over the desert reference boxes |
+| `data/processed/provinces_yoy.csv` | Year-over-year % change for every province and month |
+| `out/provinces_change_map.png`, `out/provinces_change_bars.png` | Choropleth and ranked bar chart |
+
+How the comparison works:
+
+- **Background adjustment (important).** Every pixel carries a dark-sky background, mainly airglow, that follows the 11-year solar cycle. Measured over uninhabited desert (two reference boxes, GHSL "very low density rural" pixels only), it fell from about 0.30 nW/cm²/sr in 2012 to 0.06 in 2020, then rose to about 0.37 in 2023. Most provinces are almost entirely dark, so their raw mean radiance is mostly this background. The baseline year (Aug 2020–Jul 2021) sits at the solar minimum, so unadjusted, every province appears to brighten by 80–180% (national +121%). That is an artefact. All changes are therefore computed on the **background-adjusted mean** (province mean minus that month's desert background). The unadjusted figures stay in `provinces_change.csv` for transparency only.
+- **Measure:** % change in the background-adjusted mean radiance. For a fixed province, mean × area is total lit radiance, so this equals the % change in total light. Raw sums are not used for change, because they fall whenever snow or cloud lowers coverage.
+- **Paired months:** only calendar months clean (not `low_coverage`) in both windows are compared, so seasonality cancels. A province needs at least 9 paired months, or it is `insufficient_data`.
+- **Signal threshold:** a % change is given only when the baseline lit signal is at least 0.1 nW/cm²/sr. That is about twice the month-to-month noise. Fainter provinces are `low_signal`; their absolute change is still reported.
+- **Uncertainty:** 95% bootstrap intervals over the paired months.
+- **National:** Σ(adjusted mean × area) over all provinces with enough paired months. This total is sensitive to the background estimate: using one desert box or the other moves it between about +4% and +23%.
+
 ## Repository layout
 
 ```
@@ -57,8 +85,12 @@ pipeline/              reusable code
   config.py            load config.yaml
   ee_data.py           Earth Engine: areas, quality masks, monthly composites
   analysis.py          cleaning, year-over-year, 12-month mean, index
+  provinces.py         34 provinces: boundaries, Earth Engine with per-month cache, tidy table
+  background.py        monthly dark-sky (airglow) background over uninhabited desert
+  change.py            baseline vs latest 12 months, year-over-year (background-adjusted)
   plotting.py          charts
-scripts/kabul_lights.py  entry point
+scripts/kabul_lights.py  Kabul entry point
+scripts/provinces.py     all-provinces entry point
 data/                  raw and processed data (not committed; see data/SOURCES.md)
 out/                   charts (not committed)
 notebooks/ web/ paper/ (to come)
@@ -82,6 +114,7 @@ notebooks/ web/ paper/ (to come)
 
 - Lights measure electricity use and outdoor lighting, not GDP directly. Afghanistan imports most of its power, so supply cuts can darken Kabul without an economic change.
 - The latest month is included only once the daily data reach month end (Earth Engine lags NASA by a few weeks).
+- The dark-sky background follows the solar cycle. Any comparison of faint areas across years must subtract it (see above). Bright cities like Kabul are barely affected (about 4 percentage points).
 - Suomi NPP is ageing; NOAA-20 Black Marble (`NASA/VIIRS/002/VJ146A2`, from 2018) is available for a cross-check.
 
 ## Data sources
@@ -89,6 +122,7 @@ notebooks/ web/ paper/ (to come)
 - **NASA Black Marble VNP46A2, Collection 2** (Suomi NPP VIIRS Day/Night Band, daily, ~500 m), accessed through Google Earth Engine as **`NASA/VIIRS/002/VNP46A2`**. Román, M. O., et al. (2018), *NASA's Black Marble nighttime lights product suite*, Remote Sensing of Environment 210, 113–143.
 - **GHSL Degree of Urbanisation (SMOD)**, epoch 2020: `JRC/GHSL/P2023A/GHS_SMOD_V2-0` (European Commission, Joint Research Centre).
 - **FAO GAUL 2025**, level 1: `FAO/GAUL/2025/level1`.
+- **geoBoundaries gbOpen, Afghanistan ADM1** (34 provinces; build 02 Nov 2026, Public Domain): <https://www.geoboundaries.org/api/current/gbOpen/AFG/ADM1/>. Runfola, D. et al. (2020), *geoBoundaries: A global database of political administrative boundaries*, PLoS ONE 15(4): e0231866.
 
 Details and licences: [data/SOURCES.md](data/SOURCES.md).
 

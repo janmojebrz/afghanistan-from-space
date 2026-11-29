@@ -60,3 +60,129 @@ def plot(df: pd.DataFrame, path: str, settings: str, labels: dict, key_date: str
     fig.subplots_adjust(left=0.08, right=0.98, top=0.92, bottom=0.11)
     fig.savefig(path, dpi=200)
     plt.close(fig)
+
+
+# --------------------------------------------------------------------------- #
+# Province figures
+# --------------------------------------------------------------------------- #
+INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+BRIGHTER, DIMMER, NEUTRAL, NODATA = "#2a78d6", "#c8402b", "#f0efec", "#dcdcd8"
+
+
+def _source_note(min_signal):
+    return ("Source: NASA Black Marble VNP46A2 Collection 2 via Google Earth Engine; boundaries: geoBoundaries gbOpen "
+            "AFG ADM1. Mean radiance of quality-filtered nights minus the monthly\ndark-sky background (median over "
+            "uninhabited desert), compared on calendar months clean in both windows. Faint: baseline lit signal "
+            f"< {min_signal} nW/cm²/sr, too close to noise for a % change.")
+
+
+def _diverging_cmap():
+    from matplotlib.colors import LinearSegmentedColormap
+    return LinearSegmentedColormap.from_list(
+        "dim_bright", ["#8c2415", "#d9604a", "#f2b8a8", NEUTRAL, "#a9cbf2", "#3987e5", "#104281"])
+
+
+def _sym_limit(values) -> float:
+    import math
+    vals = [abs(v) for v in values if v == v]
+    return math.ceil(max(vals) / 10) * 10 if vals else 10
+
+
+def province_map(g, summary, windows, min_signal, path: str):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.patheffects as pe
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import TwoSlopeNorm
+    from matplotlib.patches import Patch
+
+    d = g.merge(summary[["province", "pct_change", "status"]], on="province", how="left")
+    lim = _sym_limit(d["pct_change"])
+    norm = TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim)
+    cmap = _diverging_cmap()
+
+    fig, ax = plt.subplots(figsize=(11, 8.6))
+    ok = d["status"] == "ok"
+    faint = d["status"] == "low_signal"
+    nod = d["status"] == "insufficient_data"
+    d[ok].plot(column="pct_change", cmap=cmap, norm=norm, ax=ax, edgecolor="white", linewidth=0.8)
+    if faint.any():
+        d[faint].plot(ax=ax, facecolor="#ecebe7", edgecolor="white", linewidth=0.8)
+    if nod.any():
+        d[nod].plot(ax=ax, facecolor=NODATA, edgecolor="white", linewidth=0.8, hatch="////")
+    for _, r in d.iterrows():
+        pt = r.geometry.representative_point()
+        if r["status"] == "ok":
+            txt, w = f"{r['province']}\n{r['pct_change']:+.0f}%", "bold"
+        else:
+            txt, w = r["province"], "normal"
+        ax.annotate(txt, (pt.x, pt.y), ha="center", va="center", fontsize=6.5, color=INK if w == "bold" else MUTED,
+                    fontweight=w, path_effects=[pe.withStroke(linewidth=2, foreground="white")])
+    ax.set_axis_off()
+    ax.set_aspect(1 / 0.82)  # ~cos(34.5°): keeps shapes undistorted in lon/lat
+    sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+    cb = fig.colorbar(sm, ax=ax, orientation="horizontal", fraction=0.035, pad=0.02, aspect=45)
+    cb.set_label(f"% change in background-adjusted mean radiance, {windows['baseline_label']} → "
+                 f"{windows['post_label']}   (red = dimmer, blue = brighter)", color=INK)
+    cb.outline.set_visible(False)
+    ax.legend(handles=[Patch(facecolor="#ecebe7", edgecolor=MUTED, lw=0.5, label="Too faint to measure"),
+                       Patch(facecolor=NODATA, edgecolor=MUTED, lw=0.5, hatch="////",
+                             label="Insufficient clean months")],
+              loc="lower left", frameon=False, fontsize=8)
+    ax.set_title("Afghanistan nighttime lights by province: change since the year before August 2021",
+                 loc="left", fontsize=13, fontweight="bold", color=INK)
+    fig.text(0.01, 0.01, _source_note(min_signal), fontsize=6.8, color=MUTED, va="bottom")
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.95, bottom=0.10)
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
+def province_bars(summary, national, windows, path: str, min_signal: float = 0.1):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    s = summary[~summary["province"].str.startswith("NATIONAL")].copy()
+    ok = s[s["status"] == "ok"].sort_values("pct_change")
+    other = s[s["status"] != "ok"].sort_values(["status", "province"], ascending=[False, False])
+    labels = list(other["province"]) + list(ok["province"])
+    n_other = len(other)
+    vals = list(ok["pct_change"])
+    span = max([abs(v) for v in vals] + [abs(x) for x in ok["ci95_low"]] + [abs(x) for x in ok["ci95_high"]])
+
+    fig, ax = plt.subplots(figsize=(9, 10.5))
+    for i, (_, r) in enumerate(other.iterrows()):
+        why = "too faint to measure" if r["status"] == "low_signal" else "insufficient clean months"
+        ax.text(0, i, f"  {why}", va="center", fontsize=8, color=MUTED)
+    for j, (_, r) in enumerate(ok.iterrows()):
+        i = n_other + j
+        v = r["pct_change"]
+        ax.barh(i, v, color=BRIGHTER if v > 0 else DIMMER, height=0.7)
+        ax.plot([r["ci95_low"], r["ci95_high"]], [i, i], color=INK, lw=0.9)
+        x = max(v, r["ci95_high"]) if v >= 0 else min(v, r["ci95_low"])
+        ax.text(x + (span * 0.02 if v >= 0 else -span * 0.02), i, f"{v:+.0f}%", va="center",
+                ha="left" if v >= 0 else "right", fontsize=8, color=INK)
+    ax.axvline(0, color=INK, lw=0.8)
+    if n_other:
+        ax.axhline(n_other - 0.5, color=GRID, lw=1)
+    nat = national["pct_change"]
+    ax.plot([nat, nat], [n_other - 0.5, len(labels) - 0.5], color=MUTED, lw=1, ls="--")
+    ax.text(nat, len(labels) - 0.45, f"National {nat:+.0f}%", fontsize=8, color=MUTED, va="bottom", ha="left")
+    ax.set_yticks(range(len(labels)), labels, fontsize=9)
+    for t in ax.get_yticklabels()[:n_other]:
+        t.set_color(MUTED)
+    ax.set_ylim(-0.7, len(labels) + 0.6)
+    neg = min(list(ok["ci95_low"]) + [0]) < 0 and min(vals + [0]) < 0
+    ax.set_xlim(-span * 1.3 if neg else -span * 0.15, span * 1.3)
+    ax.set_xlabel(f"% change in background-adjusted mean radiance, {windows['baseline_label']} → "
+                  f"{windows['post_label']}\n(bars: estimate; lines: 95% bootstrap interval)", color=INK)
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_title("Nighttime lights by province, ranked", loc="left", fontsize=13, fontweight="bold",
+                 color=INK, pad=14)
+    fig.text(0.01, 0.005, _source_note(min_signal), fontsize=6, color=MUTED, va="bottom")
+    fig.subplots_adjust(left=0.17, right=0.97, top=0.95, bottom=0.11)
+    fig.savefig(path, dpi=200)
+    plt.close(fig)

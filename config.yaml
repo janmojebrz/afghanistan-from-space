@@ -42,3 +42,31 @@ paths:
   raw: data/raw
   processed: data/processed
   out: out
+
+# All 34 provinces (scripts/provinces.py)
+provinces:
+  boundaries:
+    source: geoBoundaries gbOpen
+    api: https://www.geoboundaries.org/api/current/gbOpen/AFG/ADM1/
+    dir: data/raw/boundaries
+    file: geoBoundaries-AFG-ADM1.geojson   # full geometry; small enough for Earth Engine as-is
+    expected_count: 34
+    name_field: shapeName
+    name_fixes:                            # spelling errors in the source file
+      Ghanzi: Ghazni
+  equal_area_crs: EPSG:6933                # for province areas in km²
+  tile_scale: 4
+  months_per_request: 6
+  cache_dir: data/raw/ee_cache/provinces
+  baseline: ["2020-08", "2021-07"]         # inclusive
+  post_months: 12                          # latest N complete months
+  min_paired_months: 9                     # per window, else insufficient_data
+  min_signal: 0.1                          # baseline background-adjusted mean (nW/cm²/sr) needed for a % change
+
+# Dark-sky background reference (pipeline/background.py): uninhabited desert,
+# GHSL 2020 SMOD class 11 (very low density rural) pixels only. [west, south, east, north] in degrees.
+background:
+  boxes:
+    registan: [65.0, 30.0, 66.0, 30.7]
+    dasht_i_margo: [62.6, 30.9, 63.6, 31.6]
+  cache_file: data/raw/ee_cache/background.json

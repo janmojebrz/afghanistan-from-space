@@ -113,7 +113,11 @@ def month_starts(start: date, end: date) -> list[date]:
     return out
 
 
-def make_monthly_fn(ee, aois: dict, collection: str, band: str, min_nights: int, mask_snow: bool):
+def make_stack_fn(ee, collection: str, band: str, min_nights: int, mask_snow: bool):
+    """Return (stack_fn, native_projection). stack_fn(month_start) gives the
+    month's image with bands ntl (per-pixel median of clean nights, masked
+    where < min_nights), valid (0/1: pixel counted) and nights (count of clean
+    nights), plus the number of daily images in the month."""
     col = ee.ImageCollection(collection)
     proj = col.first().select(band).projection()  # native ~15 arc-second grid
     empty = ee.Image.constant(0).rename(band).toFloat().updateMask(0)
@@ -126,9 +130,7 @@ def make_monthly_fn(ee, aois: dict, collection: str, band: str, min_nights: int,
             ok = ok.And(img.select("Snow_Flag").eq(0))
         return img.select(band).updateMask(ok)
 
-    reducer = ee.Reducer.mean().combine(ee.Reducer.sum(), sharedInputs=True)
-
-    def monthly(start_str):
+    def stack_fn(start_str):
         start = ee.Date(start_str)
         end = start.advance(1, "month")
         raw = col.filterDate(start, end)
@@ -140,6 +142,21 @@ def make_monthly_fn(ee, aois: dict, collection: str, band: str, min_nights: int,
         counted = n_valid.gte(min_nights)
         ntl = nights.median().rename("ntl").updateMask(counted)
         stack = ntl.addBands(counted.rename("valid").toFloat()).addBands(n_valid.toFloat())
+        return stack, n_days, start
+
+    return stack_fn, proj
+
+
+def mean_sum_reducer(ee):
+    return ee.Reducer.mean().combine(ee.Reducer.sum(), sharedInputs=True)
+
+
+def make_monthly_fn(ee, aois: dict, collection: str, band: str, min_nights: int, mask_snow: bool):
+    stack_fn, proj = make_stack_fn(ee, collection, band, min_nights, mask_snow)
+    reducer = mean_sum_reducer(ee)
+
+    def monthly(start_str):
+        stack, n_days, start = stack_fn(start_str)
         feats = []
         for name, geom in aois.items():
             stats = stack.reduceRegion(

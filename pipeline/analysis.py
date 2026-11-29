@@ -34,7 +34,7 @@ def tidy(raw: pd.DataFrame, areas: dict, min_coverage: float, base_year: int = 2
     )
     m = pd.to_datetime(df["month"])
     df["days_in_month"] = m.dt.days_in_month
-    df["area_km2"] = df["aoi"].map(areas).round(1)
+    df["area_km2"] = df["aoi"].map(areas)
     return add_derived(flag_quality(df, min_coverage), base_year)
 
 
@@ -72,4 +72,6 @@ def from_csv(path: str, min_coverage: float, base_year: int = 2019) -> pd.DataFr
 
 
 def write_csv(df: pd.DataFrame, path: str) -> None:
-    df[CSV_COLUMNS].round(4).to_csv(path, index=False)
+    """Full precision on disk (float repr round-trips exactly), so anything
+    recomputed from this file matches the original run. Round only for display."""
+    df[CSV_COLUMNS].to_csv(path, index=False)

@@ -5,6 +5,7 @@ Settings come from config.yaml; flags below override them.
 
     python scripts/kabul_lights.py                         # full run (uses config.yaml)
     python scripts/kabul_lights.py --start 2019-01         # shorter range
+    python scripts/kabul_lights.py --offline               # rebuild from data/raw, no Earth Engine
     python scripts/kabul_lights.py --from-csv data/processed/kabul_lights_monthly.csv  # re-plot only
 
 Outputs: data/raw/kabul_lights_raw.csv (Earth Engine response),
@@ -19,6 +20,8 @@ import json
 import os
 import sys
 from pathlib import Path
+
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -37,6 +40,8 @@ def main():
     p.add_argument("--keep-snow", action="store_true", help="do not mask snow (sensitivity check only)")
     p.add_argument("--outdir", help="put all outputs in this one folder instead of data/ and out/")
     p.add_argument("--from-csv", help="skip Earth Engine and re-plot an existing monthly CSV")
+    p.add_argument("--offline", action="store_true",
+                   help="skip Earth Engine and rebuild everything from the saved raw response in data/raw")
     a = p.parse_args()
 
     cfg = load_config(a.config)
@@ -63,11 +68,18 @@ def main():
 
     if a.from_csv:
         df = analysis.from_csv(a.from_csv, min_coverage, base_year)
+    elif a.offline:
+        raw = pd.read_csv(raw_dir / "kabul_lights_raw.csv")
+        with open(raw_dir / "kabul_areas_km2.json") as f:
+            areas = json.load(f)
+        df = analysis.tidy(raw, areas, min_coverage, base_year)
     else:
         if not project:
             p.error("no project: set project_id in config.yaml, EE_PROJECT, or --project")
         raw, areas, aoi_geojson = ee_data.fetch(cfg, project, start, end, min_nights, mask_snow)
         raw.to_csv(raw_dir / "kabul_lights_raw.csv", index=False)
+        with open(raw_dir / "kabul_areas_km2.json", "w") as f:
+            json.dump(areas, f)
         df = analysis.tidy(raw, areas, min_coverage, base_year)
         with open(proc_dir / "kabul_aoi.geojson", "w") as f:
             json.dump(aoi_geojson, f)
