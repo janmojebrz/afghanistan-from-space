@@ -1,0 +1,35 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Data and outputs (regenerate with scripts/kabul_lights.py)
+data/*
+!data/SOURCES.md
+!data/raw/
+!data/processed/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+out/
+*.csv
+*.geojson
+*.parquet
+*.tif
+*.bak
+
+# Secrets and credentials
+.env
+.env.*
+credentials
+credentials.json
+*.pem
+*service-account*.json
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

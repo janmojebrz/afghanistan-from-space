@@ -1,0 +1,44 @@
+# Afghanistan from Space: settings for the nighttime-lights pipeline.
+# Command-line flags in scripts/kabul_lights.py override these values.
+
+# Google Cloud project registered for Earth Engine
+# (the EE_PROJECT environment variable or --project override it).
+project_id: afghanistan-516220
+
+dates:
+  start: "2012-04"        # first month to pull (YYYY-MM)
+  end: null               # null = latest complete month in the collection
+  base_year: 2019         # index = 100 at this year's average
+  key_date: "2021-08-15"  # marked on charts
+  key_date_label: "Taliban takeover"
+
+data:
+  collection: NASA/VIIRS/002/VNP46A2   # NASA Black Marble daily, Collection 2
+  band: DNB_BRDF_Corrected_NTL         # not the gap-filled band
+
+quality:
+  min_nights: 3          # valid nights a pixel needs per month
+  min_coverage: 0.8      # share of an area's pixels needed for a month to count
+  mask_snow: true
+
+areas:
+  kabul_urban:
+    label: Kabul urban area
+    source: ghsl_urban_centre
+    collection: JRC/GHSL/P2023A/GHS_SMOD_V2-0
+    year: 2020
+    smod_class: 30               # Degree of Urbanisation: urban centre
+    center: [69.1780, 34.5260]   # lon, lat of central Kabul
+    search_buffer_m: 40000
+    scale_m: 1000
+  kabul_province:
+    label: Kabul province
+    source: gaul_admin1
+    collection: FAO/GAUL/2025/level1
+    iso3: AFG
+    name: Kabul
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  out: out
