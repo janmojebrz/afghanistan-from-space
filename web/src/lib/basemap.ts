@@ -5,9 +5,10 @@ import type { Lang } from "./types";
 export const BASEMAP_SOURCE = "protomaps";
 export const BASEMAP_URL = "pmtiles:///tiles/afghanistan.pmtiles";
 
-/** Protomaps' style supports English and Persian (Dari) labels. It has no Pashto
- * option, so for Pashto we start from the Persian style and make place and water
- * labels prefer OSM `name:ps`, falling back to `name:fa`, then the local `name`. */
+/** Protomaps' style supports English and Persian (Dari, `name:fa`) labels. The
+ * Protomaps build carries no `name:ps` (checked in the 20261129 extract: 0 of 35
+ * sampled places), so the Pashto option shows `name:ps` if a future build adds it,
+ * otherwise OSM's local `name` (Pashto or Dari script), then `name:fa`. */
 export function basemapLayers(lang: Lang): LayerSpecification[] {
   const base = layers(BASEMAP_SOURCE, namedFlavor("light"), { lang: lang === "ps" ? "fa" : lang });
   if (lang !== "ps") return base as LayerSpecification[];
@@ -15,7 +16,7 @@ export function basemapLayers(lang: Lang): LayerSpecification[] {
     if (l.type === "symbol" && /^(places_|water_label|water_waterway|earth_label)/.test(l.id)) {
       return {
         ...l,
-        layout: { ...l.layout, "text-field": ["coalesce", ["get", "name:ps"], ["get", "name:fa"], ["get", "name"]] },
+        layout: { ...l.layout, "text-field": ["coalesce", ["get", "name:ps"], ["get", "name"], ["get", "name:fa"]] },
       } as LayerSpecification;
     }
     return l as LayerSpecification;

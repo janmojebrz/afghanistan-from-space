@@ -14,12 +14,14 @@ import SidePanel from "./SidePanel";
 
 const TERRAIN_TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
 const FIRST_APP_LAYER = "provinces-fill";
-const HOME = { center: [66.2, 34.0] as [number, number], zoom: 5.3, pitch: 0, bearing: 0 };
+const HOME = { center: [67.4, 33.9] as [number, number], zoom: 5.75, pitch: 0, bearing: 0 };
+// Matches the basemap extract bbox (scripts/fetch-basemap.sh) so the edge of the tiles stays off-screen.
+const BOUNDS: [[number, number], [number, number]] = [[58.5, 27.8], [76.5, 39.6]];
 const TILTED = { center: [69.4, 35.0] as [number, number], zoom: 7.4, pitch: 68, bearing: 30 };
-const LANGS: { id: Lang; label: string }[] = [
-  { id: "en", label: "English" },
-  { id: "fa", label: "دری" },
-  { id: "ps", label: "پښتو" },
+const LANGS: { id: Lang; label: string; title: string }[] = [
+  { id: "en", label: "English", title: "Map labels in English (OSM name:en)" },
+  { id: "fa", label: "دری", title: "Map labels in Dari (OSM name:fa)" },
+  { id: "ps", label: "پښتو", title: "Map labels in Pashto. The basemap has no Pashto names (name:ps), so this shows local OSM names, which are often Pashto or Dari" },
 ];
 
 const fillColor: ExpressionSpecification = [
@@ -87,6 +89,7 @@ export default function MapApp() {
         container: container.current,
         ...HOME,
         maxPitch: 75,
+      maxBounds: BOUNDS,
         hash: true,
         attributionControl: false,
         style: {
@@ -138,7 +141,14 @@ export default function MapApp() {
 
         map.once("idle", () => { document.documentElement.dataset.mapReady = "1"; });
       // Deep link: ?province=herat opens that province's panel.
-        const wanted = new URLSearchParams(window.location.search).get("province");
+        const params = new URLSearchParams(window.location.search);
+      if (params.get("view") === "3d") {
+        setIs3d(true);
+        map.setPaintProperty(FIRST_APP_LAYER, "fill-opacity",
+          ["case", ["boolean", ["feature-state", "hover"], false], 0.55, 0.36]);
+        map.jumpTo(TILTED);
+      }
+      const wanted = params.get("province");
         const hit = props.find((p) => p.id === wanted);
         if (hit) map.once("idle", () => select(hit));
 
@@ -236,7 +246,7 @@ export default function MapApp() {
         <div className="mt-3 border-t border-neutral-200 pt-2">
           <div className="flex gap-1" role="group" aria-label="Map label language">
             {LANGS.map((l) => (
-              <button key={l.id} onClick={() => setLang(l.id)} aria-pressed={lang === l.id}
+              <button key={l.id} onClick={() => setLang(l.id)} aria-pressed={lang === l.id} title={l.title}
                       lang={l.id === "en" ? "en" : l.id}
                       className={`flex-1 rounded-md px-2 py-1 text-xs ${lang === l.id ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"}`}>
                 {l.label}
