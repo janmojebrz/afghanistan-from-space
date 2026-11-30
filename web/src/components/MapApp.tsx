@@ -15,6 +15,9 @@ import { BLUE_RAMPS, CATEGORY_COLORS, CATEGORY_LABELS, METRIC_BREAKS } from "@/l
 import IntroCard, { INTRO_KEY } from "./IntroCard";
 import NightLights, { type NlDrive } from "./NightLights";
 import Tour from "./Tour";
+import dynamic from "next/dynamic";
+
+const Cinematic = dynamic(() => import("./Cinematic"), { ssr: false });
 import SidePanel from "./SidePanel";
 
 const TERRAIN_TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
@@ -124,6 +127,15 @@ export default function MapApp() {
   const [mapObj, setMapObj] = useState<MLMap | null>(null);
   const [controlsOpen, setControlsOpen] = useState(false);
   const [touring, setTouring] = useState(false);
+  const [cinema, setCinema] = useState(() => urlParam("view") === "cinema");
+  const toggleCinema = useCallback((on: boolean) => {
+    setCinema(on);
+    setControlsOpen(false);
+    setTouring(false);
+    const u = new URL(window.location.href);
+    if (on) u.searchParams.set("view", "cinema"); else u.searchParams.delete("view");
+    window.history.replaceState(null, "", u);
+  }, []);
   const [drive, setDrive] = useState<NlDrive | null>(null);
   const driveKey = useRef(0);
   const onDrive = useCallback((d: Omit<NlDrive, "key">) => { setNlOn(true); setDrive({ ...d, key: ++driveKey.current }); }, []);
@@ -406,6 +418,10 @@ export default function MapApp() {
                 className={`w-full rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${nlOn ? "bg-[#f59e0b] text-[#1a1205]" : "bg-chip text-ink-2 hover:text-ink"}`}>
           {nlOn ? "Night lights on (monthly NASA data)" : "Show night lights 2012–2026"}
         </button>
+        <button onClick={() => toggleCinema(true)}
+                className="w-full rounded-lg border border-[#f5c46b]/50 px-2 py-1.5 text-xs font-semibold text-ink hover:bg-chip">
+          ✦ Cinematic mode: light as height
+        </button>
       </div>
     </div>
   );
@@ -416,7 +432,7 @@ export default function MapApp() {
         <div ref={container} className="h-full w-full" aria-label="Map of Afghanistan by province" role="region" />
       </div>
 
-      <header hidden={touring} className="pointer-events-none absolute left-3 right-14 top-3 z-10 md:right-auto md:w-[400px]">
+      <header hidden={touring || cinema} className="pointer-events-none absolute left-3 right-14 top-3 z-10 md:right-auto md:w-[400px]">
         <div className="pointer-events-auto rounded-2xl border border-line bg-panel p-4 shadow-xl backdrop-blur-md">
           <h1 className="text-[1.05rem] font-semibold tracking-tight text-ink">Afghanistan from Space</h1>
           <p className="mt-1 text-[0.85rem] leading-snug text-ink-2 max-md:hidden">
@@ -448,10 +464,10 @@ export default function MapApp() {
       </header>
 
       {/* Desktop: legend + settings card. Phone: a button that opens the same card as a bottom sheet. */}
-      <div className={`absolute bottom-8 left-3 z-10 w-[300px] rounded-2xl border border-line bg-panel p-4 shadow-xl backdrop-blur-md max-md:hidden ${touring ? "hidden" : ""}`}>
+      <div className={`absolute bottom-8 left-3 z-10 w-[300px] rounded-2xl border border-line bg-panel p-4 shadow-xl backdrop-blur-md max-md:hidden ${touring || cinema ? "hidden" : ""}`}>
         {controls}
       </div>
-      {!selected && !touring && (
+      {!selected && !touring && !cinema && (
         <button onClick={() => setControlsOpen(true)} aria-expanded={controlsOpen} aria-controls="mobile-controls"
                 className="absolute bottom-10 left-3 z-10 rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium text-ink shadow-xl backdrop-blur-md md:hidden">
           Legend & settings
@@ -475,11 +491,12 @@ export default function MapApp() {
         </div>
       )}
 
-      {nlOn && mapObj && basemapOk !== null && (
+      {nlOn && !cinema && mapObj && basemapOk !== null && (
         <NightLights map={mapObj} theme={theme} lang={lang} basemapOk={basemapOk} drive={drive} compact={touring}
                      onClose={() => { setNlOn(false); setDrive(null); }} />
       )}
-      {selected && !touring && <SidePanel p={selected} series={series} sources={sources} onClose={() => select(null)} />}
+      {selected && !touring && !cinema && <SidePanel p={selected} series={series} sources={sources} onClose={() => select(null)} />}
+      {cinema && mapObj && ready && <Cinematic map={mapObj} onExit={() => { toggleCinema(false); mapObj.easeTo({ ...HOME, duration: reducedMotion() ? 0 : 1800 }); }} />}
       {touring && mapObj && <Tour map={mapObj} onDrive={onDrive} onClose={() => setTouring(false)} />}
       {showIntro && <IntroCard onClose={closeIntro} onTour={startTour} />}
     </div>

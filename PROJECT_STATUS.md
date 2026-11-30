@@ -6,6 +6,8 @@
 
 - **Analysis pipeline:** NASA Black Marble night lights for Kabul and all 34 provinces, Apr 2012 to Oct 2026. Each month's dark-sky (airglow) background is subtracted, the light is measured over settled areas only (GHSL 2020 built-up ≥ 5%), and every result is cross-checked with a second satellite (NOAA-20).
 - **Validation:** GDP comparison, 14 documented power cuts, Herat/Balkh deep dive, and tests of why light outgrew GDP. Write-ups: [findings v1](docs/findings_v1.md), [findings v2](docs/findings_v2.md).
+- **Cinematic mode** (`/?view=cinema`, `&city=kabul|herat|mazar`, `&mode=change`): deck.gl columns over the same map, light as height, charcoal hillshade, orbit and city fly-tos. Data: `scripts/make_cinematic_data.py` (local, 0.44 MB).
+- **Latest 12 months** line under the frozen headline, recomputed monthly (`national_latest.csv`).
 - **Methods & Data page (`/methods`)** with CSV downloads of every analysis table.
 - **Website (`web/`):** a 3D map with provinces in 4 categories, side panels with sourced numbers and monthly charts, English/Dari/Pashto labels, night and day themes, a first-visit intro, a phone layout, and a night-lights layer (2012–2026 time slider with crossfades, 3-month display smoothing, soft glow, glowing circles at country zoom and real pixels at city zoom, a Light/Change switch, Jul 2021 ↔ latest compare). A 6-stop guided tour with a source on every claim. Screenshots: `docs/screenshots/`.
 

@@ -159,7 +159,13 @@ export default function Methods() {
               <li>At country zoom, lit areas are drawn as circles sized by their total light, over a softly blurred glow. At city zoom you see the real ~460 m pixels, unblurred.</li>
               <li><b>Change</b> mode colours each pixel by its 3-month mean vs its own Aug 2020–Jul 2021 mean (cyan brighter, red darker, ratio capped at 4×), where either is at least 1 nW/cm²/sr.</li>
             </ul>
-            <p>Code: <A href={`${REPO}/blob/main/scripts/make_ntl_tiles.py`}>scripts/make_ntl_tiles.py</A>.</p>
+            <p><b>Cinematic mode</b> draws the same display frames as 3D columns: each ~1.4 km cell (3 × 3 native pixels) is a column
+              whose height is the log of its brightness (tallest ≈ 2 km, for 80 nW/cm²/sr and above), gold to white in Light mode and
+              green (brighter) or red (darker) vs Aug 2020–Jul 2021 in Change mode. Only cells that are usually lit are drawn (75th
+              percentile over frames, the baseline or the latest frame ≥ 0.6 nW/cm²/sr). A cell with no clear nights in a frame keeps its
+              previous value, and bright areas get a glow. Display only.</p>
+            <p>Code: <A href={`${REPO}/blob/main/scripts/make_ntl_tiles.py`}>scripts/make_ntl_tiles.py</A>,{" "}
+              <A href={`${REPO}/blob/main/scripts/make_cinematic_data.py`}>scripts/make_cinematic_data.py</A>.</p>
           </Section>
 
           <Section id="limits" title="Limitations">

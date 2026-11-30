@@ -116,3 +116,13 @@ body {
     animation: none !important;
   }
 }
+
+/* Cinematic mode: glow on the deck.gl canvas (the columns only), basemap HTML labels hidden. */
+.cinema-bloom {
+  filter: drop-shadow(0 0 3px rgba(255, 196, 110, 0.85)) drop-shadow(0 0 12px rgba(255, 150, 50, 0.45));
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .cinema-bloom { filter: drop-shadow(0 0 6px rgba(255, 170, 80, 0.6)); }
+}
+.cinema .place-label { display: none; }
+.cinema .maplibregl-ctrl-scale { display: none; }

@@ -147,6 +147,14 @@ python scripts/make_ntl_tiles.py       # local, no Earth Engine: display tiles -
 - **Circles at country zoom:** connected lit areas (Jan 2021–Oct 2026 mean ≥ 1 nW/cm²/sr), each sized by its total light in the frame (`web/public/data/ntl_places.json`); faded when fewer than 70% of its pixels had clear nights.
 - **Frame list:** `web/public/data/ntl_frames.json` lists each frame with its NASA collection ID, date ranges and subtracted backgrounds.
 
+### Cinematic mode (website)
+
+```bash
+python scripts/make_cinematic_data.py   # local, no Earth Engine: web/public/data/cinematic/cells.{bin,json}
+```
+
+Light as height: one deck.gl column per ~1.4 km cell (3 × 3 native pixels) of the same 3-month display frames, height = log brightness (tallest ≈ 2 km), Light or Change (vs Aug 2020–Jul 2021) colouring. Display only. Open with `/?view=cinema` (optional `&city=kabul`, `&mode=change`).
+
 ## Repository layout
 
 ```
