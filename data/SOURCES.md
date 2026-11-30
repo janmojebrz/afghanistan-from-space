@@ -1,12 +1,12 @@
 # Data sources
 
-Data files are not committed. `python scripts/kabul_lights.py` and `python scripts/provinces.py` download and rebuild them.
+Data files are not committed, except the hand-collected `data/raw/events/power_events.csv`. `python scripts/kabul_lights.py` and `python scripts/provinces.py` download and rebuild them.
 
 | Source | Earth Engine ID | Used for | Licence / terms |
 |---|---|---|---|
 | NASA Black Marble VNP46A2, Collection 2 (Suomi NPP VIIRS, daily, ~500 m) | `NASA/VIIRS/002/VNP46A2` | Nighttime radiance, band `DNB_BRDF_Corrected_NTL`, plus `Mandatory_Quality_Flag`, `QF_Cloud_Mask`, `Snow_Flag` | NASA open data, no restrictions |
 | GHSL Degree of Urbanisation (SMOD), epoch 2020, release P2023A | `JRC/GHSL/P2023A/GHS_SMOD_V2-0` | Kabul urban area (class 30, urban centre) | European Commission JRC, CC BY 4.0 |
-| NASA Black Marble VJ146A2, Collection 2 (NOAA-20 VIIRS, daily, ~500 m, from 2018-01) | `NASA/VIIRS/002/VJ146A2` | Second, independent sensor for the drift check | NASA open data, no restrictions |
+| NASA Black Marble VJ146A2, Collection 2 (NOAA-20 VIIRS, daily, ~500 m; usable data from 2019-09) | `NASA/VIIRS/002/VJ146A2` | Second, independent sensor for the drift check | NASA open data, no restrictions |
 | GHSL built-up surface, epoch 2020, release P2023A (100 m) | `JRC/GHSL/P2023A/GHS_BUILT_S` | Settled-pixel mask (built fraction ≥ 2/5/10% of a VIIRS pixel) | European Commission JRC, CC BY 4.0 |
 | GHSL Degree of Urbanisation (SMOD) class 11, epoch 2020 | `JRC/GHSL/P2023A/GHS_SMOD_V2-0` | Uninhabited pixels in the desert background boxes | European Commission JRC, CC BY 4.0 |
 | FAO GAUL 2025, level 1 | `FAO/GAUL/2025/level1` | Kabul province boundary | FAO terms; see the Earth Engine catalog page |
@@ -51,3 +51,8 @@ Note: the Kabul-only series uses the FAO GAUL 2025 boundary for Kabul province. 
 | `data/processed/provinces_settled_change_two_satellites.csv` | Per province: both sensors' % and absolute change with 95% CI, share of national added light, ratio trend, category |
 | `data/processed/drift_national_ratio_monthly.csv`, `drift_summary.csv` | Cross-sensor ratio series and drift summary |
 | `out/provinces_change_map_settled.png`, `out/provinces_change_bars_settled.png` | 4-category map; % and absolute change bars (both sensors) |
+| `data/raw/worldbank/AFG_NY.GDP.MKTP.KD.json` | World Bank WDI GDP, constant 2015 US$ (downloaded 30 Nov 2026 from <https://api.worldbank.org/v2/country/AFG/indicator/NY.GDP.MKTP.KD?format=json&per_page=100>; last updated 11 Nov 2026; values 2000–2024) |
+| `data/raw/events/power_events.csv` (committed) | 14 documented power-import cuts and grid outages, 2016–2026, each with a source URL that was opened and checked |
+| `data/processed/provinces_settled_monthly*.csv` | Now include `outage_events` and `outage_flag` |
+| `data/processed/national_light_annual.csv`, `gdp_vs_light.csv`, `outage_detectability.csv`, `herat_balkh_summary.csv` | Validation outputs |
+| `out/gdp_vs_light.png`, `out/herat_balkh_monthly.png` | Validation figures (copies in `docs/figures/`) |

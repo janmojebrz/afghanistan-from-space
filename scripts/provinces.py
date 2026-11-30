@@ -30,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline import background, change, ee_data, plotting, provinces, settled  # noqa: E402
+from pipeline import background, change, ee_data, events, plotting, provinces, settled  # noqa: E402
 from pipeline.config import DEFAULT_CONFIG, REPO_ROOT, load_config, parse_month  # noqa: E402
 
 
@@ -108,7 +108,7 @@ def run_settled(cfg, a, project, start, end, g, bg, proc, out):
     months, cache_dir = settled.fetch(cfg, project, start, end, q["min_nights"], q["mask_snow"],
                                       profile=a.profile, offline=a.offline)
     monthly, area = settled.tidy(cache_dir, months, sc["thresholds"], q["min_coverage"])
-    monthly.to_csv(proc / "provinces_settled_monthly.csv", index=False)
+    events.add_outage_flag(monthly).to_csv(proc / "provinces_settled_monthly.csv", index=False)
     area.to_csv(proc / "provinces_settled_area.csv", index=False)
 
     results = {}

@@ -107,7 +107,19 @@ python scripts/drift_check.py --offline
 
 Percent changes are reported alongside the absolute change in light, so dim provinces with large percentages do not dominate. The absolute change is the added background-adjusted radiance (nW/cm²/sr) and the added total light (× settled km²), with each province's share of the national added light.
 
-**Drift test.** The two VIIRS instruments are calibrated separately. If one drifted, the monthly ratio Suomi NPP / NOAA-20 over the same settled pixels would trend. We fit a linear trend to the annual mean of the log ratio, 2018–2026, and convert it to the drift implied over the comparison window. As supporting checks we also track the cross-sensor ratio for the lit cores of three mature cities outside Afghanistan (Tashkent, Mashhad, Dushanbe; 5 km radius) and the difference in desert background between the two sensors.
+**Drift test.** The two VIIRS instruments are calibrated separately. If one drifted, the monthly ratio Suomi NPP / NOAA-20 over the same settled pixels would trend. We fit a linear trend to the annual mean of the log ratio, 2019–2026 (NOAA-20 has usable data from Sep 2019; earlier images fail its quality masks), and convert it to the drift implied over the comparison window. As supporting checks we also track the cross-sensor ratio for the lit cores of three mature cities outside Afghanistan (Tashkent, Mashhad, Dushanbe; 5 km radius) and the difference in desert background between the two sensors.
+
+### Validation (saved CSVs only)
+
+```bash
+python scripts/validate.py
+```
+
+- **GDP check:** annual settled light from both satellites vs World Bank GDP.
+- **Outage check:** whether documented power-import cuts show up as dips in monthly light. The events are in `data/raw/events/power_events.csv`, a hand-collected list with every source page opened and checked; end dates marked "estimated by us" are assumptions. They appear as `outage_events` and `outage_flag` columns in the settled monthly CSVs.
+- **Deep dive:** Herat and Balkh, monthly.
+
+Results: [docs/findings_v1.md](docs/findings_v1.md).
 
 ## Repository layout
 
@@ -124,10 +136,13 @@ pipeline/              reusable code
   satellites.py        NOAA-20 configuration view
   stable_sites.py      city-core series for the drift check
   drift.py             cross-sensor ratio trend, national CI, classification
+  events.py            documented power-supply events, outage_flag
   plotting.py          charts
 scripts/kabul_lights.py  Kabul entry point
 scripts/provinces.py     all-provinces entry point
 scripts/drift_check.py   two-satellite drift check and categories
+scripts/validate.py      GDP, outage and Herat/Balkh checks (no Earth Engine)
+docs/                    findings and key figures
 data/                  raw and processed data (not committed; see data/SOURCES.md)
 out/                   charts (not committed)
 notebooks/ web/ paper/ (to come)
@@ -156,7 +171,8 @@ notebooks/ web/ paper/ (to come)
 
 ## Data sources
 
-- **NASA Black Marble VJ146A2, Collection 2** (NOAA-20 VIIRS, daily, from Jan 2018): `NASA/VIIRS/002/VJ146A2`, used for the drift check.
+- **NASA Black Marble VJ146A2, Collection 2** (NOAA-20 VIIRS, daily; in Earth Engine from Jan 2018 but with usable, quality-passing data only from Sep 2019): `NASA/VIIRS/002/VJ146A2`, used for the drift check.
+- **World Bank WDI**, GDP constant 2015 US$ (`NY.GDP.MKTP.KD`), via the World Bank API, downloaded 30 Nov 2026 (last updated 11 Nov 2026; values to 2024).
 - **NASA Black Marble VNP46A2, Collection 2** (Suomi NPP VIIRS Day/Night Band, daily, ~500 m), accessed through Google Earth Engine as **`NASA/VIIRS/002/VNP46A2`**. Román, M. O., et al. (2018), *NASA's Black Marble nighttime lights product suite*, Remote Sensing of Environment 210, 113–143.
 - **GHSL Degree of Urbanisation (SMOD)**, epoch 2020: `JRC/GHSL/P2023A/GHS_SMOD_V2-0`, and **GHSL built-up surface**, epoch 2020: `JRC/GHSL/P2023A/GHS_BUILT_S` (European Commission, Joint Research Centre).
 - **FAO GAUL 2025**, level 1: `FAO/GAUL/2025/level1`.

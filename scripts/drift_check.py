@@ -14,6 +14,7 @@ Outputs
   data/processed/provinces_settled_change_two_satellites.csv   per province: both sensors, % and absolute, category
   data/processed/drift_national_ratio_monthly.csv              national settled light per sensor and their ratio
   data/processed/drift_summary.csv                             trends, national changes, stable sites
+  data/processed/provinces_settled_monthly_noaa20.csv, background_monthly_noaa20.csv
   out/provinces_change_map_settled.png, out/provinces_change_bars_settled.png
 """
 
@@ -29,7 +30,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from pipeline import (background, change, drift, ee_data, plotting, provinces, satellites,  # noqa: E402
+from pipeline import (background, change, drift, ee_data, events, plotting, provinces, satellites,  # noqa: E402
                       settled, stable_sites)
 from pipeline.config import DEFAULT_CONFIG, REPO_ROOT, load_config, parse_month  # noqa: E402
 
@@ -138,6 +139,8 @@ def main():
 
     proc, out = REPO_ROOT / cfg["paths"]["processed"], REPO_ROOT / cfg["paths"]["out"]
     cls.to_csv(proc / "provinces_settled_change_two_satellites.csv", index=False)
+    events.add_outage_flag(n_monthly).to_csv(proc / "provinces_settled_monthly_noaa20.csv", index=False)  # built-up >= main threshold
+    n_bgraw.to_csv(proc / "background_monthly_noaa20.csv", index=False)
     ratio.to_csv(proc / "drift_national_ratio_monthly.csv", index=False)
     summary.to_csv(proc / "drift_summary.csv", index=False)
     g = provinces.load_boundaries(cfg)

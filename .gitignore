@@ -11,6 +11,9 @@ data/*
 !data/raw/
 !data/processed/
 data/raw/*
+!data/raw/events/
+data/raw/events/*
+!data/raw/events/power_events.csv
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
@@ -20,6 +23,7 @@ out/
 *.parquet
 *.tif
 *.bak
+!data/raw/events/power_events.csv
 
 # Secrets and credentials
 .env
