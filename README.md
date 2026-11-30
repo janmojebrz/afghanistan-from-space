@@ -121,6 +121,15 @@ python scripts/validate.py
 
 Results: [docs/findings_v1.md](docs/findings_v1.md).
 
+### Why did light outgrow GDP? (findings v2)
+
+```bash
+python scripts/explain_growth.py        # electricity supply (Ember via OWID) and WFP prices vs light; no Earth Engine
+python scripts/decompose_growth.py      # expansion vs intensification, Herat/Balkh/Kabul (~2.5 EECU-hours; cached)
+```
+
+Results: [docs/findings_v2.md](docs/findings_v2.md).
+
 ## Repository layout
 
 ```
@@ -142,6 +151,8 @@ scripts/kabul_lights.py  Kabul entry point
 scripts/provinces.py     all-provinces entry point
 scripts/drift_check.py   two-satellite drift check and categories
 scripts/validate.py      GDP, outage and Herat/Balkh checks (no Earth Engine)
+scripts/explain_growth.py  electricity supply and prices vs light
+scripts/decompose_growth.py  expansion vs intensification (small Earth Engine job)
 docs/                    findings and key figures
 data/                  raw and processed data (not committed; see data/SOURCES.md)
 out/                   charts (not committed)
@@ -172,6 +183,8 @@ notebooks/ web/ paper/ (to come)
 ## Data sources
 
 - **NASA Black Marble VJ146A2, Collection 2** (NOAA-20 VIIRS, daily; in Earth Engine from Jan 2018 but with usable, quality-passing data only from Sep 2019): `NASA/VIIRS/002/VJ146A2`, used for the drift check.
+- **Ember Yearly Electricity Data** (via Our World in Data energy dataset, <https://github.com/owid/energy-data>): Afghanistan electricity demand, generation and net imports, 2012–2024.
+- **WFP food prices** (HDX, <https://data.humdata.org/dataset/wfp-food-prices-for-afghanistan>): retail wheat flour and diesel, markets Hirat, Kabul, Mazar/Balkh.
 - **World Bank WDI**, GDP constant 2015 US$ (`NY.GDP.MKTP.KD`), via the World Bank API, downloaded 30 Nov 2026 (last updated 11 Nov 2026; values to 2024).
 - **NASA Black Marble VNP46A2, Collection 2** (Suomi NPP VIIRS Day/Night Band, daily, ~500 m), accessed through Google Earth Engine as **`NASA/VIIRS/002/VNP46A2`**. Román, M. O., et al. (2018), *NASA's Black Marble nighttime lights product suite*, Remote Sensing of Environment 210, 113–143.
 - **GHSL Degree of Urbanisation (SMOD)**, epoch 2020: `JRC/GHSL/P2023A/GHS_SMOD_V2-0`, and **GHSL built-up surface**, epoch 2020: `JRC/GHSL/P2023A/GHS_BUILT_S` (European Commission, Joint Research Centre).

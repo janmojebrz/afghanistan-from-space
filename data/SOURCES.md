@@ -56,3 +56,9 @@ Note: the Kabul-only series uses the FAO GAUL 2025 boundary for Kabul province. 
 | `data/processed/provinces_settled_monthly*.csv` | Now include `outage_events` and `outage_flag` |
 | `data/processed/national_light_annual.csv`, `gdp_vs_light.csv`, `outage_detectability.csv`, `herat_balkh_summary.csv` | Validation outputs |
 | `out/gdp_vs_light.png`, `out/herat_balkh_monthly.png` | Validation figures (copies in `docs/figures/`) |
+| `data/raw/energy/owid-energy-data.csv`, `owid-energy-codebook.csv` | Our World in Data energy dataset (downloaded 30 Nov 2026 from <https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv>); electricity columns from Ember Yearly Electricity Data (2026), CC BY 4.0 |
+| `data/raw/energy/electricity_supply.csv` | Tidy supply table: Ember annual series plus press-reported DABS/partner figures checked on the source page (nCa 9 May 2024; Jamestown 28 Oct 2025), each with its URL |
+| `data/raw/wfp/wfp_food_prices_afg.csv`, `hdx_package.json` | WFP food prices for Afghanistan via HDX (resource updated 29 Nov 2026), CC BY-IGO. Mazar market ends Apr 2020 and continues as "Balkh" (Nahr-e Shahi) |
+| `data/raw/ee_cache/decomposition.json` | Earth Engine sums for the expansion/intensification split |
+| `data/processed/supply_vs_light.csv`, `prices_vs_light.csv`, `growth_decomposition.csv` | Findings v2 tables |
+| `out/supply_vs_light.png`, `out/prices_vs_light.png` | Findings v2 figures (copies in `docs/figures/`) |
