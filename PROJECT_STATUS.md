@@ -55,3 +55,7 @@ Drop `--offline` to fetch new months from Earth Engine. Each script skips months
 | Other raw downloads | `data/raw/{boundaries,worldbank,energy,wfp,osm}/` | small | download URLs in `data/SOURCES.md` |
 
 Tools: Python 3.12 venv, Node 24, Homebrew `pmtiles`, `gdal`, `tippecanoe`. Earth Engine project `afghanistan-516220` (free Community tier, 150 EECU-hours a month).
+
+## Open items
+
+Deploy the site (needs about 230 MB of static tiles hosted); the guided tour (placeholder button); Pashto basemap labels (the OpenStreetMap build has no `name:ps`); a monthly update job (new months, tiles, site data).
