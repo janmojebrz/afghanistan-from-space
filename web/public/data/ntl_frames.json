@@ -1,0 +1,3008 @@
+{
+ "scale": {
+  "min": 0.5,
+  "max": 80.0,
+  "type": "log10",
+  "unit": "nW/cm\u00b2/sr",
+  "stops": [
+   [
+    0.0,
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    0.08,
+    [
+     40,
+     4,
+     2,
+     150
+    ]
+   ],
+   [
+    0.3,
+    [
+     150,
+     25,
+     5,
+     220
+    ]
+   ],
+   [
+    0.55,
+    [
+     240,
+     110,
+     20,
+     245
+    ]
+   ],
+   [
+    0.78,
+    [
+     255,
+     205,
+     70,
+     255
+    ]
+   ],
+   [
+    1.0,
+    [
+     255,
+     255,
+     240,
+     255
+    ]
+   ]
+  ]
+ },
+ "pixel_m": 460,
+ "mask": "GHSL 2020 built-up \u2265 5% of the pixel",
+ "frames": [
+  {
+   "id": "2012-Q2",
+   "kind": "quarter",
+   "label": "2012 Q2",
+   "months": [
+    "2012-04",
+    "2012-05",
+    "2012-06"
+   ],
+   "bytes": 154871,
+   "url": "/tiles/ntl/2012-Q2.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2012-04-01",
+      "2012-05-01"
+     ],
+     [
+      "2012-05-01",
+      "2012-06-01"
+     ],
+     [
+      "2012-06-01",
+      "2012-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.360375,
+     0.368167,
+     0.345716
+    ]
+   }
+  },
+  {
+   "id": "2012-Q3",
+   "kind": "quarter",
+   "label": "2012 Q3",
+   "months": [
+    "2012-07",
+    "2012-08",
+    "2012-09"
+   ],
+   "bytes": 170540,
+   "url": "/tiles/ntl/2012-Q3.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2012-07-01",
+      "2012-08-01"
+     ],
+     [
+      "2012-08-01",
+      "2012-09-01"
+     ],
+     [
+      "2012-09-01",
+      "2012-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.31347,
+     0.2666,
+     0.312503
+    ]
+   }
+  },
+  {
+   "id": "2012-Q4",
+   "kind": "quarter",
+   "label": "2012 Q4",
+   "months": [
+    "2012-10",
+    "2012-11",
+    "2012-12"
+   ],
+   "bytes": 166898,
+   "url": "/tiles/ntl/2012-Q4.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2012-10-01",
+      "2012-11-01"
+     ],
+     [
+      "2012-11-01",
+      "2012-12-01"
+     ],
+     [
+      "2012-12-01",
+      "2013-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.388661,
+     0.252917,
+     0.134773
+    ]
+   }
+  },
+  {
+   "id": "2013-Q1",
+   "kind": "quarter",
+   "label": "2013 Q1",
+   "months": [
+    "2013-01",
+    "2013-02",
+    "2013-03"
+   ],
+   "bytes": 151395,
+   "url": "/tiles/ntl/2013-Q1.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2013-01-01",
+      "2013-02-01"
+     ],
+     [
+      "2013-02-01",
+      "2013-03-01"
+     ],
+     [
+      "2013-03-01",
+      "2013-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.16503,
+     0.147461,
+     0.174773
+    ]
+   }
+  },
+  {
+   "id": "2013-Q2",
+   "kind": "quarter",
+   "label": "2013 Q2",
+   "months": [
+    "2013-04",
+    "2013-05",
+    "2013-06"
+   ],
+   "bytes": 164297,
+   "url": "/tiles/ntl/2013-Q2.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2013-04-01",
+      "2013-05-01"
+     ],
+     [
+      "2013-05-01",
+      "2013-06-01"
+     ],
+     [
+      "2013-06-01",
+      "2013-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.289053,
+     0.308605,
+     0.268544
+    ]
+   }
+  },
+  {
+   "id": "2013-Q3",
+   "kind": "quarter",
+   "label": "2013 Q3",
+   "months": [
+    "2013-07",
+    "2013-08",
+    "2013-09"
+   ],
+   "bytes": 169818,
+   "url": "/tiles/ntl/2013-Q3.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2013-07-01",
+      "2013-08-01"
+     ],
+     [
+      "2013-08-01",
+      "2013-09-01"
+     ],
+     [
+      "2013-09-01",
+      "2013-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.217767,
+     0.210929,
+     0.271007
+    ]
+   }
+  },
+  {
+   "id": "2013-Q4",
+   "kind": "quarter",
+   "label": "2013 Q4",
+   "months": [
+    "2013-10",
+    "2013-11",
+    "2013-12"
+   ],
+   "bytes": 163299,
+   "url": "/tiles/ntl/2013-Q4.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2013-10-01",
+      "2013-11-01"
+     ],
+     [
+      "2013-11-01",
+      "2013-12-01"
+     ],
+     [
+      "2013-12-01",
+      "2014-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.382829,
+     0.258786,
+     0.216795
+    ]
+   }
+  },
+  {
+   "id": "2014-Q1",
+   "kind": "quarter",
+   "label": "2014 Q1",
+   "months": [
+    "2014-01",
+    "2014-02",
+    "2014-03"
+   ],
+   "bytes": 148124,
+   "url": "/tiles/ntl/2014-Q1.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2014-01-01",
+      "2014-02-01"
+     ],
+     [
+      "2014-02-01",
+      "2014-03-01"
+     ],
+     [
+      "2014-03-01",
+      "2014-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.185562,
+     0.165041,
+     0.320321
+    ]
+   }
+  },
+  {
+   "id": "2014-Q2",
+   "kind": "quarter",
+   "label": "2014 Q2",
+   "months": [
+    "2014-04",
+    "2014-05",
+    "2014-06"
+   ],
+   "bytes": 154181,
+   "url": "/tiles/ntl/2014-Q2.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2014-04-01",
+      "2014-05-01"
+     ],
+     [
+      "2014-05-01",
+      "2014-06-01"
+     ],
+     [
+      "2014-06-01",
+      "2014-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.361807,
+     0.362803,
+     0.236333
+    ]
+   }
+  },
+  {
+   "id": "2014-Q3",
+   "kind": "quarter",
+   "label": "2014 Q3",
+   "months": [
+    "2014-07",
+    "2014-08",
+    "2014-09"
+   ],
+   "bytes": 167383,
+   "url": "/tiles/ntl/2014-Q3.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2014-07-01",
+      "2014-08-01"
+     ],
+     [
+      "2014-08-01",
+      "2014-09-01"
+     ],
+     [
+      "2014-09-01",
+      "2014-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.235336,
+     0.256834,
+     0.30273
+    ]
+   }
+  },
+  {
+   "id": "2014-Q4",
+   "kind": "quarter",
+   "label": "2014 Q4",
+   "months": [
+    "2014-10",
+    "2014-11",
+    "2014-12"
+   ],
+   "bytes": 158540,
+   "url": "/tiles/ntl/2014-Q4.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2014-10-01",
+      "2014-11-01"
+     ],
+     [
+      "2014-11-01",
+      "2014-12-01"
+     ],
+     [
+      "2014-12-01",
+      "2015-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.390616,
+     0.282221,
+     0.251945
+    ]
+   }
+  },
+  {
+   "id": "2015-Q1",
+   "kind": "quarter",
+   "label": "2015 Q1",
+   "months": [
+    "2015-01",
+    "2015-02",
+    "2015-03"
+   ],
+   "bytes": 144850,
+   "url": "/tiles/ntl/2015-Q1.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2015-01-01",
+      "2015-02-01"
+     ],
+     [
+      "2015-02-01",
+      "2015-03-01"
+     ],
+     [
+      "2015-03-01",
+      "2015-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.11719,
+     0.252913,
+     0.168923
+    ]
+   }
+  },
+  {
+   "id": "2015-Q2",
+   "kind": "quarter",
+   "label": "2015 Q2",
+   "months": [
+    "2015-04",
+    "2015-05",
+    "2015-06"
+   ],
+   "bytes": 158505,
+   "url": "/tiles/ntl/2015-Q2.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2015-04-01",
+      "2015-05-01"
+     ],
+     [
+      "2015-05-01",
+      "2015-06-01"
+     ],
+     [
+      "2015-06-01",
+      "2015-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.352077,
+     0.302746,
+     0.224594
+    ]
+   }
+  },
+  {
+   "id": "2015-Q3",
+   "kind": "quarter",
+   "label": "2015 Q3",
+   "months": [
+    "2015-07",
+    "2015-08",
+    "2015-09"
+   ],
+   "bytes": 166318,
+   "url": "/tiles/ntl/2015-Q3.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2015-07-01",
+      "2015-08-01"
+     ],
+     [
+      "2015-08-01",
+      "2015-09-01"
+     ],
+     [
+      "2015-09-01",
+      "2015-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.252926,
+     0.185553,
+     0.228261
+    ]
+   }
+  },
+  {
+   "id": "2015-Q4",
+   "kind": "quarter",
+   "label": "2015 Q4",
+   "months": [
+    "2015-10",
+    "2015-11",
+    "2015-12"
+   ],
+   "bytes": 152809,
+   "url": "/tiles/ntl/2015-Q4.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2015-10-01",
+      "2015-11-01"
+     ],
+     [
+      "2015-11-01",
+      "2015-12-01"
+     ],
+     [
+      "2015-12-01",
+      "2016-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.241215,
+     0.225076,
+     0.26806
+    ]
+   }
+  },
+  {
+   "id": "2016-Q1",
+   "kind": "quarter",
+   "label": "2016 Q1",
+   "months": [
+    "2016-01",
+    "2016-02",
+    "2016-03"
+   ],
+   "bytes": 146251,
+   "url": "/tiles/ntl/2016-Q1.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2016-01-01",
+      "2016-02-01"
+     ],
+     [
+      "2016-02-01",
+      "2016-03-01"
+     ],
+     [
+      "2016-03-01",
+      "2016-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.097663,
+     0.111338,
+     0.132777
+    ]
+   }
+  },
+  {
+   "id": "2016-Q2",
+   "kind": "quarter",
+   "label": "2016 Q2",
+   "months": [
+    "2016-04",
+    "2016-05",
+    "2016-06"
+   ],
+   "bytes": 156433,
+   "url": "/tiles/ntl/2016-Q2.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2016-04-01",
+      "2016-05-01"
+     ],
+     [
+      "2016-05-01",
+      "2016-06-01"
+     ],
+     [
+      "2016-06-01",
+      "2016-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.164069,
+     0.256824,
+     0.171854
+    ]
+   }
+  },
+  {
+   "id": "2016-Q3",
+   "kind": "quarter",
+   "label": "2016 Q3",
+   "months": [
+    "2016-07",
+    "2016-08",
+    "2016-09"
+   ],
+   "bytes": 162515,
+   "url": "/tiles/ntl/2016-Q3.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2016-07-01",
+      "2016-08-01"
+     ],
+     [
+      "2016-08-01",
+      "2016-09-01"
+     ],
+     [
+      "2016-09-01",
+      "2016-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.151383,
+     0.175792,
+     0.209945
+    ]
+   }
+  },
+  {
+   "id": "2016-Q4",
+   "kind": "quarter",
+   "label": "2016 Q4",
+   "months": [
+    "2016-10",
+    "2016-11",
+    "2016-12"
+   ],
+   "bytes": 170648,
+   "url": "/tiles/ntl/2016-Q4.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2016-10-01",
+      "2016-11-01"
+     ],
+     [
+      "2016-11-01",
+      "2016-12-01"
+     ],
+     [
+      "2016-12-01",
+      "2017-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.32325,
+     0.121093,
+     0.176746
+    ]
+   }
+  },
+  {
+   "id": "2017-Q1",
+   "kind": "quarter",
+   "label": "2017 Q1",
+   "months": [
+    "2017-01",
+    "2017-02",
+    "2017-03"
+   ],
+   "bytes": 163006,
+   "url": "/tiles/ntl/2017-Q1.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2017-01-01",
+      "2017-02-01"
+     ],
+     [
+      "2017-02-01",
+      "2017-03-01"
+     ],
+     [
+      "2017-03-01",
+      "2017-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.085925,
+     0.122066,
+     0.113262
+    ]
+   }
+  },
+  {
+   "id": "2017-Q2",
+   "kind": "quarter",
+   "label": "2017 Q2",
+   "months": [
+    "2017-04",
+    "2017-05",
+    "2017-06"
+   ],
+   "bytes": 168021,
+   "url": "/tiles/ntl/2017-Q2.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2017-04-01",
+      "2017-05-01"
+     ],
+     [
+      "2017-05-01",
+      "2017-06-01"
+     ],
+     [
+      "2017-06-01",
+      "2017-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.156275,
+     0.194348,
+     0.167006
+    ]
+   }
+  },
+  {
+   "id": "2017-Q3",
+   "kind": "quarter",
+   "label": "2017 Q3",
+   "months": [
+    "2017-07",
+    "2017-08",
+    "2017-09"
+   ],
+   "bytes": 168332,
+   "url": "/tiles/ntl/2017-Q3.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2017-07-01",
+      "2017-08-01"
+     ],
+     [
+      "2017-08-01",
+      "2017-09-01"
+     ],
+     [
+      "2017-09-01",
+      "2017-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.149417,
+     0.214821,
+     0.291541
+    ]
+   }
+  },
+  {
+   "id": "2017-Q4",
+   "kind": "quarter",
+   "label": "2017 Q4",
+   "months": [
+    "2017-10",
+    "2017-11",
+    "2017-12"
+   ],
+   "bytes": 170293,
+   "url": "/tiles/ntl/2017-Q4.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2017-10-01",
+      "2017-11-01"
+     ],
+     [
+      "2017-11-01",
+      "2017-12-01"
+     ],
+     [
+      "2017-12-01",
+      "2018-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.343259,
+     0.234365,
+     0.076911
+    ]
+   }
+  },
+  {
+   "id": "2018-Q1",
+   "kind": "quarter",
+   "label": "2018 Q1",
+   "months": [
+    "2018-01",
+    "2018-02",
+    "2018-03"
+   ],
+   "bytes": 163672,
+   "url": "/tiles/ntl/2018-Q1.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2018-01-01",
+      "2018-02-01"
+     ],
+     [
+      "2018-02-01",
+      "2018-03-01"
+     ],
+     [
+      "2018-03-01",
+      "2018-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.062971,
+     0.114277,
+     0.089598
+    ]
+   }
+  },
+  {
+   "id": "2018-Q2",
+   "kind": "quarter",
+   "label": "2018 Q2",
+   "months": [
+    "2018-04",
+    "2018-05",
+    "2018-06"
+   ],
+   "bytes": 180192,
+   "url": "/tiles/ntl/2018-Q2.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2018-04-01",
+      "2018-05-01"
+     ],
+     [
+      "2018-05-01",
+      "2018-06-01"
+     ],
+     [
+      "2018-06-01",
+      "2018-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.161631,
+     0.161156,
+     0.156251
+    ]
+   }
+  },
+  {
+   "id": "2018-Q3",
+   "kind": "quarter",
+   "label": "2018 Q3",
+   "months": [
+    "2018-07",
+    "2018-08",
+    "2018-09"
+   ],
+   "bytes": 173597,
+   "url": "/tiles/ntl/2018-Q3.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2018-07-01",
+      "2018-08-01"
+     ],
+     [
+      "2018-08-01",
+      "2018-09-01"
+     ],
+     [
+      "2018-09-01",
+      "2018-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.134766,
+     0.112794,
+     0.176776
+    ]
+   }
+  },
+  {
+   "id": "2018-Q4",
+   "kind": "quarter",
+   "label": "2018 Q4",
+   "months": [
+    "2018-10",
+    "2018-11",
+    "2018-12"
+   ],
+   "bytes": 173870,
+   "url": "/tiles/ntl/2018-Q4.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2018-10-01",
+      "2018-11-01"
+     ],
+     [
+      "2018-11-01",
+      "2018-12-01"
+     ],
+     [
+      "2018-12-01",
+      "2019-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.196304,
+     0.186521,
+     0.045902
+    ]
+   }
+  },
+  {
+   "id": "2019-Q1",
+   "kind": "quarter",
+   "label": "2019 Q1",
+   "months": [
+    "2019-01",
+    "2019-02",
+    "2019-03"
+   ],
+   "bytes": 162167,
+   "url": "/tiles/ntl/2019-Q1.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2019-01-01",
+      "2019-02-01"
+     ],
+     [
+      "2019-02-01",
+      "2019-03-01"
+     ],
+     [
+      "2019-03-01",
+      "2019-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.037094,
+     0.091782,
+     0.165052
+    ]
+   }
+  },
+  {
+   "id": "2019-Q2",
+   "kind": "quarter",
+   "label": "2019 Q2",
+   "months": [
+    "2019-04",
+    "2019-05",
+    "2019-06"
+   ],
+   "bytes": 177385,
+   "url": "/tiles/ntl/2019-Q2.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2019-04-01",
+      "2019-05-01"
+     ],
+     [
+      "2019-05-01",
+      "2019-06-01"
+     ],
+     [
+      "2019-06-01",
+      "2019-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.147464,
+     0.207507,
+     0.14549
+    ]
+   }
+  },
+  {
+   "id": "2019-Q3",
+   "kind": "quarter",
+   "label": "2019 Q3",
+   "months": [
+    "2019-07",
+    "2019-08",
+    "2019-09"
+   ],
+   "bytes": 171635,
+   "url": "/tiles/ntl/2019-Q3.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2019-07-01",
+      "2019-08-01"
+     ],
+     [
+      "2019-08-01",
+      "2019-09-01"
+     ],
+     [
+      "2019-09-01",
+      "2019-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.122071,
+     0.102528,
+     0.151379
+    ]
+   }
+  },
+  {
+   "id": "2019-Q4",
+   "kind": "quarter",
+   "label": "2019 Q4",
+   "months": [
+    "2019-10",
+    "2019-11",
+    "2019-12"
+   ],
+   "bytes": 176966,
+   "url": "/tiles/ntl/2019-Q4.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2019-10-01",
+      "2019-11-01"
+     ],
+     [
+      "2019-11-01",
+      "2019-12-01"
+     ],
+     [
+      "2019-12-01",
+      "2020-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.217786,
+     0.153331,
+     0.09889
+    ]
+   }
+  },
+  {
+   "id": "2020-Q1",
+   "kind": "quarter",
+   "label": "2020 Q1",
+   "months": [
+    "2020-01",
+    "2020-02",
+    "2020-03"
+   ],
+   "bytes": 178391,
+   "url": "/tiles/ntl/2020-Q1.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2020-01-01",
+      "2020-02-01"
+     ],
+     [
+      "2020-02-01",
+      "2020-03-01"
+     ],
+     [
+      "2020-03-01",
+      "2020-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.019892,
+     0.027586,
+     0.010005
+    ]
+   }
+  },
+  {
+   "id": "2020-Q2",
+   "kind": "quarter",
+   "label": "2020 Q2",
+   "months": [
+    "2020-04",
+    "2020-05",
+    "2020-06"
+   ],
+   "bytes": 185103,
+   "url": "/tiles/ntl/2020-Q2.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2020-04-01",
+      "2020-05-01"
+     ],
+     [
+      "2020-05-01",
+      "2020-06-01"
+     ],
+     [
+      "2020-06-01",
+      "2020-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.097677,
+     0.128665,
+     0.090815
+    ]
+   }
+  },
+  {
+   "id": "2020-Q3",
+   "kind": "quarter",
+   "label": "2020 Q3",
+   "months": [
+    "2020-07",
+    "2020-08",
+    "2020-09"
+   ],
+   "bytes": 181236,
+   "url": "/tiles/ntl/2020-Q3.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2020-07-01",
+      "2020-08-01"
+     ],
+     [
+      "2020-08-01",
+      "2020-09-01"
+     ],
+     [
+      "2020-09-01",
+      "2020-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.068363,
+     0.053713,
+     0.103512
+    ]
+   }
+  },
+  {
+   "id": "2020-Q4",
+   "kind": "quarter",
+   "label": "2020 Q4",
+   "months": [
+    "2020-10",
+    "2020-11",
+    "2020-12"
+   ],
+   "bytes": 182328,
+   "url": "/tiles/ntl/2020-Q4.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2020-10-01",
+      "2020-11-01"
+     ],
+     [
+      "2020-11-01",
+      "2020-12-01"
+     ],
+     [
+      "2020-12-01",
+      "2021-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.06495,
+     0.10744,
+     0.021117
+    ]
+   }
+  },
+  {
+   "id": "2021-01",
+   "kind": "month",
+   "label": "2021-01",
+   "months": [
+    "2021-01"
+   ],
+   "bytes": 180858,
+   "url": "/tiles/ntl/2021-01.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-01-01",
+      "2021-02-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.010004
+    ]
+   }
+  },
+  {
+   "id": "2021-02",
+   "kind": "month",
+   "label": "2021-02",
+   "months": [
+    "2021-02"
+   ],
+   "bytes": 195164,
+   "url": "/tiles/ntl/2021-02.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-02-01",
+      "2021-03-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.060053
+    ]
+   }
+  },
+  {
+   "id": "2021-03",
+   "kind": "month",
+   "label": "2021-03",
+   "months": [
+    "2021-03"
+   ],
+   "bytes": 182357,
+   "url": "/tiles/ntl/2021-03.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-03-01",
+      "2021-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.021105
+    ]
+   }
+  },
+  {
+   "id": "2021-04",
+   "kind": "month",
+   "label": "2021-04",
+   "months": [
+    "2021-04"
+   ],
+   "bytes": 191777,
+   "url": "/tiles/ntl/2021-04.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-04-01",
+      "2021-05-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.101571
+    ]
+   }
+  },
+  {
+   "id": "2021-05",
+   "kind": "month",
+   "label": "2021-05",
+   "months": [
+    "2021-05"
+   ],
+   "bytes": 200301,
+   "url": "/tiles/ntl/2021-05.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-05-01",
+      "2021-06-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.084958
+    ]
+   }
+  },
+  {
+   "id": "2021-06",
+   "kind": "month",
+   "label": "2021-06",
+   "months": [
+    "2021-06"
+   ],
+   "bytes": 200363,
+   "url": "/tiles/ntl/2021-06.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-06-01",
+      "2021-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.12989
+    ]
+   }
+  },
+  {
+   "id": "2021-07",
+   "kind": "month",
+   "label": "2021-07",
+   "months": [
+    "2021-07"
+   ],
+   "bytes": 176570,
+   "url": "/tiles/ntl/2021-07.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-07-01",
+      "2021-08-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.153333
+    ]
+   }
+  },
+  {
+   "id": "2021-08",
+   "kind": "month",
+   "label": "2021-08",
+   "months": [
+    "2021-08"
+   ],
+   "bytes": 163104,
+   "url": "/tiles/ntl/2021-08.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-08-01",
+      "2021-09-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.227525
+    ]
+   }
+  },
+  {
+   "id": "2021-09",
+   "kind": "month",
+   "label": "2021-09",
+   "months": [
+    "2021-09"
+   ],
+   "bytes": 166355,
+   "url": "/tiles/ntl/2021-09.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-09-01",
+      "2021-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.208986
+    ]
+   }
+  },
+  {
+   "id": "2021-10",
+   "kind": "month",
+   "label": "2021-10",
+   "months": [
+    "2021-10"
+   ],
+   "bytes": 175394,
+   "url": "/tiles/ntl/2021-10.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-10-01",
+      "2021-11-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.294938
+    ]
+   }
+  },
+  {
+   "id": "2021-11",
+   "kind": "month",
+   "label": "2021-11",
+   "months": [
+    "2021-11"
+   ],
+   "bytes": 180573,
+   "url": "/tiles/ntl/2021-11.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-11-01",
+      "2021-12-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.176758
+    ]
+   }
+  },
+  {
+   "id": "2021-12",
+   "kind": "month",
+   "label": "2021-12",
+   "months": [
+    "2021-12"
+   ],
+   "bytes": 185026,
+   "url": "/tiles/ntl/2021-12.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2021-12-01",
+      "2022-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.159196
+    ]
+   }
+  },
+  {
+   "id": "2022-01",
+   "kind": "month",
+   "label": "2022-01",
+   "months": [
+    "2022-01"
+   ],
+   "bytes": 166664,
+   "url": "/tiles/ntl/2022-01.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-01-01",
+      "2022-02-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.116732
+    ]
+   }
+  },
+  {
+   "id": "2022-02",
+   "kind": "month",
+   "label": "2022-02",
+   "months": [
+    "2022-02"
+   ],
+   "bytes": 170327,
+   "url": "/tiles/ntl/2022-02.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-02-01",
+      "2022-03-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.175288
+    ]
+   }
+  },
+  {
+   "id": "2022-03",
+   "kind": "month",
+   "label": "2022-03",
+   "months": [
+    "2022-03"
+   ],
+   "bytes": 174841,
+   "url": "/tiles/ntl/2022-03.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-03-01",
+      "2022-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.267102
+    ]
+   }
+  },
+  {
+   "id": "2022-04",
+   "kind": "month",
+   "label": "2022-04",
+   "months": [
+    "2022-04"
+   ],
+   "bytes": 190242,
+   "url": "/tiles/ntl/2022-04.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-04-01",
+      "2022-05-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.326644
+    ]
+   }
+  },
+  {
+   "id": "2022-05",
+   "kind": "month",
+   "label": "2022-05",
+   "months": [
+    "2022-05"
+   ],
+   "bytes": 185378,
+   "url": "/tiles/ntl/2022-05.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-05-01",
+      "2022-06-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.252427
+    ]
+   }
+  },
+  {
+   "id": "2022-06",
+   "kind": "month",
+   "label": "2022-06",
+   "months": [
+    "2022-06"
+   ],
+   "bytes": 196158,
+   "url": "/tiles/ntl/2022-06.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-06-01",
+      "2022-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.255878
+    ]
+   }
+  },
+  {
+   "id": "2022-07",
+   "kind": "month",
+   "label": "2022-07",
+   "months": [
+    "2022-07"
+   ],
+   "bytes": 199700,
+   "url": "/tiles/ntl/2022-07.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-07-01",
+      "2022-08-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.158745
+    ]
+   }
+  },
+  {
+   "id": "2022-08",
+   "kind": "month",
+   "label": "2022-08",
+   "months": [
+    "2022-08"
+   ],
+   "bytes": 174480,
+   "url": "/tiles/ntl/2022-08.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-08-01",
+      "2022-09-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.170383
+    ]
+   }
+  },
+  {
+   "id": "2022-09",
+   "kind": "month",
+   "label": "2022-09",
+   "months": [
+    "2022-09"
+   ],
+   "bytes": 179530,
+   "url": "/tiles/ntl/2022-09.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-09-01",
+      "2022-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.320282
+    ]
+   }
+  },
+  {
+   "id": "2022-10",
+   "kind": "month",
+   "label": "2022-10",
+   "months": [
+    "2022-10"
+   ],
+   "bytes": 183053,
+   "url": "/tiles/ntl/2022-10.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-10-01",
+      "2022-11-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.286131
+    ]
+   }
+  },
+  {
+   "id": "2022-11",
+   "kind": "month",
+   "label": "2022-11",
+   "months": [
+    "2022-11"
+   ],
+   "bytes": 179604,
+   "url": "/tiles/ntl/2022-11.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-11-01",
+      "2022-12-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.263165
+    ]
+   }
+  },
+  {
+   "id": "2022-12",
+   "kind": "month",
+   "label": "2022-12",
+   "months": [
+    "2022-12"
+   ],
+   "bytes": 200520,
+   "url": "/tiles/ntl/2022-12.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2022-12-01",
+      "2023-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.272451
+    ]
+   }
+  },
+  {
+   "id": "2023-01",
+   "kind": "month",
+   "label": "2023-01",
+   "months": [
+    "2023-01"
+   ],
+   "bytes": 179232,
+   "url": "/tiles/ntl/2023-01.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-01-01",
+      "2023-02-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.203109
+    ]
+   }
+  },
+  {
+   "id": "2023-02",
+   "kind": "month",
+   "label": "2023-02",
+   "months": [
+    "2023-02"
+   ],
+   "bytes": 194268,
+   "url": "/tiles/ntl/2023-02.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-02-01",
+      "2023-03-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.235839
+    ]
+   }
+  },
+  {
+   "id": "2023-03",
+   "kind": "month",
+   "label": "2023-03",
+   "months": [
+    "2023-03"
+   ],
+   "bytes": 184696,
+   "url": "/tiles/ntl/2023-03.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-03-01",
+      "2023-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.254892
+    ]
+   }
+  },
+  {
+   "id": "2023-04",
+   "kind": "month",
+   "label": "2023-04",
+   "months": [
+    "2023-04"
+   ],
+   "bytes": 184413,
+   "url": "/tiles/ntl/2023-04.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-04-01",
+      "2023-05-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.373036
+    ]
+   }
+  },
+  {
+   "id": "2023-05",
+   "kind": "month",
+   "label": "2023-05",
+   "months": [
+    "2023-05"
+   ],
+   "bytes": 197357,
+   "url": "/tiles/ntl/2023-05.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-05-01",
+      "2023-06-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.404314
+    ]
+   }
+  },
+  {
+   "id": "2023-06",
+   "kind": "month",
+   "label": "2023-06",
+   "months": [
+    "2023-06"
+   ],
+   "bytes": 195994,
+   "url": "/tiles/ntl/2023-06.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-06-01",
+      "2023-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.386745
+    ]
+   }
+  },
+  {
+   "id": "2023-07",
+   "kind": "month",
+   "label": "2023-07",
+   "months": [
+    "2023-07"
+   ],
+   "bytes": 189540,
+   "url": "/tiles/ntl/2023-07.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-07-01",
+      "2023-08-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.337865
+    ]
+   }
+  },
+  {
+   "id": "2023-08",
+   "kind": "month",
+   "label": "2023-08",
+   "months": [
+    "2023-08"
+   ],
+   "bytes": 186047,
+   "url": "/tiles/ntl/2023-08.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-08-01",
+      "2023-09-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.357459
+    ]
+   }
+  },
+  {
+   "id": "2023-09",
+   "kind": "month",
+   "label": "2023-09",
+   "months": [
+    "2023-09"
+   ],
+   "bytes": 182354,
+   "url": "/tiles/ntl/2023-09.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-09-01",
+      "2023-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.441392
+    ]
+   }
+  },
+  {
+   "id": "2023-10",
+   "kind": "month",
+   "label": "2023-10",
+   "months": [
+    "2023-10"
+   ],
+   "bytes": 194810,
+   "url": "/tiles/ntl/2023-10.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-10-01",
+      "2023-11-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.425768
+    ]
+   }
+  },
+  {
+   "id": "2023-11",
+   "kind": "month",
+   "label": "2023-11",
+   "months": [
+    "2023-11"
+   ],
+   "bytes": 196233,
+   "url": "/tiles/ntl/2023-11.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-11-01",
+      "2023-12-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.463376
+    ]
+   }
+  },
+  {
+   "id": "2023-12",
+   "kind": "month",
+   "label": "2023-12",
+   "months": [
+    "2023-12"
+   ],
+   "bytes": 197506,
+   "url": "/tiles/ntl/2023-12.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2023-12-01",
+      "2024-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.236848
+    ]
+   }
+  },
+  {
+   "id": "2024-01",
+   "kind": "month",
+   "label": "2024-01",
+   "months": [
+    "2024-01"
+   ],
+   "bytes": 213035,
+   "url": "/tiles/ntl/2024-01.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-01-01",
+      "2024-02-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.214857
+    ]
+   }
+  },
+  {
+   "id": "2024-02",
+   "kind": "month",
+   "label": "2024-02",
+   "months": [
+    "2024-02"
+   ],
+   "bytes": 215425,
+   "url": "/tiles/ntl/2024-02.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-02-01",
+      "2024-03-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.221678
+    ]
+   }
+  },
+  {
+   "id": "2024-03",
+   "kind": "month",
+   "label": "2024-03",
+   "months": [
+    "2024-03"
+   ],
+   "bytes": 188246,
+   "url": "/tiles/ntl/2024-03.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-03-01",
+      "2024-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.367104
+    ]
+   }
+  },
+  {
+   "id": "2024-04",
+   "kind": "month",
+   "label": "2024-04",
+   "months": [
+    "2024-04"
+   ],
+   "bytes": 217009,
+   "url": "/tiles/ntl/2024-04.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-04-01",
+      "2024-05-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.289033
+    ]
+   }
+  },
+  {
+   "id": "2024-05",
+   "kind": "month",
+   "label": "2024-05",
+   "months": [
+    "2024-05"
+   ],
+   "bytes": 181765,
+   "url": "/tiles/ntl/2024-05.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-05-01",
+      "2024-06-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.172881
+    ]
+   }
+  },
+  {
+   "id": "2024-06",
+   "kind": "month",
+   "label": "2024-06",
+   "months": [
+    "2024-06"
+   ],
+   "bytes": 162238,
+   "url": "/tiles/ntl/2024-06.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-06-01",
+      "2024-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.178691
+    ]
+   }
+  },
+  {
+   "id": "2024-07",
+   "kind": "month",
+   "label": "2024-07",
+   "months": [
+    "2024-07"
+   ],
+   "bytes": 169672,
+   "url": "/tiles/ntl/2024-07.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-07-01",
+      "2024-08-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.136223
+    ]
+   }
+  },
+  {
+   "id": "2024-08",
+   "kind": "month",
+   "label": "2024-08",
+   "months": [
+    "2024-08"
+   ],
+   "bytes": 189197,
+   "url": "/tiles/ntl/2024-08.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-08-01",
+      "2024-09-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.492146
+    ]
+   }
+  },
+  {
+   "id": "2024-09",
+   "kind": "month",
+   "label": "2024-09",
+   "months": [
+    "2024-09"
+   ],
+   "bytes": 210583,
+   "url": "/tiles/ntl/2024-09.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-09-01",
+      "2024-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.369098
+    ]
+   }
+  },
+  {
+   "id": "2024-10",
+   "kind": "month",
+   "label": "2024-10",
+   "months": [
+    "2024-10"
+   ],
+   "bytes": 210877,
+   "url": "/tiles/ntl/2024-10.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-10-01",
+      "2024-11-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.397908
+    ]
+   }
+  },
+  {
+   "id": "2024-11",
+   "kind": "month",
+   "label": "2024-11",
+   "months": [
+    "2024-11"
+   ],
+   "bytes": 228234,
+   "url": "/tiles/ntl/2024-11.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-11-01",
+      "2024-12-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.260294
+    ]
+   }
+  },
+  {
+   "id": "2024-12",
+   "kind": "month",
+   "label": "2024-12",
+   "months": [
+    "2024-12"
+   ],
+   "bytes": 217409,
+   "url": "/tiles/ntl/2024-12.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2024-12-01",
+      "2025-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.356492
+    ]
+   }
+  },
+  {
+   "id": "2025-01",
+   "kind": "month",
+   "label": "2025-01",
+   "months": [
+    "2025-01"
+   ],
+   "bytes": 230531,
+   "url": "/tiles/ntl/2025-01.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-01-01",
+      "2025-02-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.178222
+    ]
+   }
+  },
+  {
+   "id": "2025-02",
+   "kind": "month",
+   "label": "2025-02",
+   "months": [
+    "2025-02"
+   ],
+   "bytes": 238368,
+   "url": "/tiles/ntl/2025-02.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-02-01",
+      "2025-03-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.30271
+    ]
+   }
+  },
+  {
+   "id": "2025-03",
+   "kind": "month",
+   "label": "2025-03",
+   "months": [
+    "2025-03"
+   ],
+   "bytes": 216760,
+   "url": "/tiles/ntl/2025-03.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-03-01",
+      "2025-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.285122
+    ]
+   }
+  },
+  {
+   "id": "2025-04",
+   "kind": "month",
+   "label": "2025-04",
+   "months": [
+    "2025-04"
+   ],
+   "bytes": 227883,
+   "url": "/tiles/ntl/2025-04.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-04-01",
+      "2025-05-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.316399
+    ]
+   }
+  },
+  {
+   "id": "2025-05",
+   "kind": "month",
+   "label": "2025-05",
+   "months": [
+    "2025-05"
+   ],
+   "bytes": 238699,
+   "url": "/tiles/ntl/2025-05.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-05-01",
+      "2025-06-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.289084
+    ]
+   }
+  },
+  {
+   "id": "2025-06",
+   "kind": "month",
+   "label": "2025-06",
+   "months": [
+    "2025-06"
+   ],
+   "bytes": 340085,
+   "url": "/tiles/ntl/2025-06.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-06-01",
+      "2025-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.226489
+    ]
+   }
+  },
+  {
+   "id": "2025-07",
+   "kind": "month",
+   "label": "2025-07",
+   "months": [
+    "2025-07"
+   ],
+   "bytes": 268404,
+   "url": "/tiles/ntl/2025-07.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-07-01",
+      "2025-08-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.215349
+    ]
+   }
+  },
+  {
+   "id": "2025-08",
+   "kind": "month",
+   "label": "2025-08",
+   "months": [
+    "2025-08"
+   ],
+   "bytes": 219427,
+   "url": "/tiles/ntl/2025-08.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-08-01",
+      "2025-09-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.214309
+    ]
+   }
+  },
+  {
+   "id": "2025-09",
+   "kind": "month",
+   "label": "2025-09",
+   "months": [
+    "2025-09"
+   ],
+   "bytes": 217582,
+   "url": "/tiles/ntl/2025-09.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-09-01",
+      "2025-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.409722
+    ]
+   }
+  },
+  {
+   "id": "2025-10",
+   "kind": "month",
+   "label": "2025-10",
+   "months": [
+    "2025-10"
+   ],
+   "bytes": 232827,
+   "url": "/tiles/ntl/2025-10.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-10-01",
+      "2025-11-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.343236
+    ]
+   }
+  },
+  {
+   "id": "2025-11",
+   "kind": "month",
+   "label": "2025-11",
+   "months": [
+    "2025-11"
+   ],
+   "bytes": 245810,
+   "url": "/tiles/ntl/2025-11.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-11-01",
+      "2025-12-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.177228
+    ]
+   }
+  },
+  {
+   "id": "2025-12",
+   "kind": "month",
+   "label": "2025-12",
+   "months": [
+    "2025-12"
+   ],
+   "bytes": 237531,
+   "url": "/tiles/ntl/2025-12.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2025-12-01",
+      "2026-01-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.088868
+    ]
+   }
+  },
+  {
+   "id": "2026-01",
+   "kind": "month",
+   "label": "2026-01",
+   "months": [
+    "2026-01"
+   ],
+   "bytes": 253815,
+   "url": "/tiles/ntl/2026-01.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-01-01",
+      "2026-02-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.075174
+    ]
+   }
+  },
+  {
+   "id": "2026-02",
+   "kind": "month",
+   "label": "2026-02",
+   "months": [
+    "2026-02"
+   ],
+   "bytes": 235494,
+   "url": "/tiles/ntl/2026-02.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-02-01",
+      "2026-03-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.215361
+    ]
+   }
+  },
+  {
+   "id": "2026-03",
+   "kind": "month",
+   "label": "2026-03",
+   "months": [
+    "2026-03"
+   ],
+   "bytes": 235269,
+   "url": "/tiles/ntl/2026-03.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-03-01",
+      "2026-04-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.179679
+    ]
+   }
+  },
+  {
+   "id": "2026-04",
+   "kind": "month",
+   "label": "2026-04",
+   "months": [
+    "2026-04"
+   ],
+   "bytes": 242277,
+   "url": "/tiles/ntl/2026-04.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-04-01",
+      "2026-05-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.183632
+    ]
+   }
+  },
+  {
+   "id": "2026-05",
+   "kind": "month",
+   "label": "2026-05",
+   "months": [
+    "2026-05"
+   ],
+   "bytes": 232198,
+   "url": "/tiles/ntl/2026-05.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-05-01",
+      "2026-06-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.241687
+    ]
+   }
+  },
+  {
+   "id": "2026-06",
+   "kind": "month",
+   "label": "2026-06",
+   "months": [
+    "2026-06"
+   ],
+   "bytes": 234470,
+   "url": "/tiles/ntl/2026-06.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-06-01",
+      "2026-07-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.340858
+    ]
+   }
+  },
+  {
+   "id": "2026-07",
+   "kind": "month",
+   "label": "2026-07",
+   "months": [
+    "2026-07"
+   ],
+   "bytes": 225213,
+   "url": "/tiles/ntl/2026-07.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-07-01",
+      "2026-08-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.319366
+    ]
+   }
+  },
+  {
+   "id": "2026-08",
+   "kind": "month",
+   "label": "2026-08",
+   "months": [
+    "2026-08"
+   ],
+   "bytes": 234209,
+   "url": "/tiles/ntl/2026-08.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-08-01",
+      "2026-09-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.275377
+    ]
+   }
+  },
+  {
+   "id": "2026-09",
+   "kind": "month",
+   "label": "2026-09",
+   "months": [
+    "2026-09"
+   ],
+   "bytes": 228245,
+   "url": "/tiles/ntl/2026-09.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-09-01",
+      "2026-10-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.301713
+    ]
+   }
+  },
+  {
+   "id": "2026-10",
+   "kind": "month",
+   "label": "2026-10",
+   "months": [
+    "2026-10"
+   ],
+   "bytes": 237176,
+   "url": "/tiles/ntl/2026-10.pmtiles",
+   "source": {
+    "collection": "NASA/VIIRS/002/VNP46A2",
+    "band": "DNB_BRDF_Corrected_NTL",
+    "catalog": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+    "date_ranges": [
+     [
+      "2026-10-01",
+      "2026-11-01"
+     ]
+    ],
+    "background_subtracted": [
+     0.245603
+    ]
+   }
+  }
+ ]
+}

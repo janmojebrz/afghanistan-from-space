@@ -62,3 +62,6 @@ Note: the Kabul-only series uses the FAO GAUL 2025 boundary for Kabul province. 
 | `data/raw/ee_cache/decomposition.json` | Earth Engine sums for the expansion/intensification split |
 | `data/processed/supply_vs_light.csv`, `prices_vs_light.csv`, `growth_decomposition.csv` | Findings v2 tables |
 | `out/supply_vs_light.png`, `out/prices_vs_light.png` | Findings v2 figures (copies in `docs/figures/`) |
+| `data/raw/ntl_frames/YYYY-MM.tif`, `settled_mask.tif`, `manifest.json` | Monthly night-light GeoTIFFs (int16, nW/cm²/sr × 100, background-adjusted, native 15″ grid, Afghanistan clip) and the GHSL 2020 built-up fraction on the same grid; manifest with collection, date range, background, sha256 |
+| `web/public/tiles/ntl/<frame>.pmtiles` (not committed) | Coloured web tiles, z5–9, one per frame; rebuilt by `scripts/make_ntl_tiles.py` |
+| `web/public/data/ntl_frames.json` | Frame list with period, months used and source for each frame |

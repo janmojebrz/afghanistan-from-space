@@ -130,6 +130,18 @@ python scripts/decompose_growth.py      # expansion vs intensification, Herat/Ba
 
 Results: [docs/findings_v2.md](docs/findings_v2.md).
 
+### Night-lights map layer (website)
+
+```bash
+python -m pipeline.ntl_frames          # Earth Engine: one GeoTIFF per month, 2012-04 to latest (cached; ~0.15 EECU-h each)
+python scripts/make_ntl_tiles.py       # local: mask, colour, PMTiles -> web/public/tiles/ntl/ (not committed)
+```
+
+- **Frames:** each monthly frame uses the same composite as the analysis (VNP46A2, quality/cloud/snow masks, ≥ 3 clear nights, per-pixel median), with that month's dark-sky background subtracted. It is masked to settled pixels (GHSL 2020 built-up ≥ 5%), clipped to Afghanistan, and kept on the native 15″ grid (~460 m; nothing finer is invented).
+- **Web frames:** quarterly before 2021 (per-pixel median of the quarter's monthly frames) and monthly from 2021.
+- **Colour:** one fixed log scale for all frames (0.5–80 nW/cm²/sr), black → red → orange → white, so frames are comparable.
+- **Frame list:** `web/public/data/ntl_frames.json` lists each frame with its NASA collection ID, date range and subtracted background.
+
 ## Repository layout
 
 ```
@@ -145,6 +157,7 @@ pipeline/              reusable code
   satellites.py        NOAA-20 configuration view
   stable_sites.py      city-core series for the drift check
   drift.py             cross-sensor ratio trend, national CI, classification
+  ntl_frames.py        monthly night-light GeoTIFFs for the website map
   events.py            documented power-supply events, outage_flag
   plotting.py          charts
 scripts/kabul_lights.py  Kabul entry point
@@ -153,6 +166,7 @@ scripts/drift_check.py   two-satellite drift check and categories
 scripts/validate.py      GDP, outage and Herat/Balkh checks (no Earth Engine)
 scripts/explain_growth.py  electricity supply and prices vs light
 scripts/decompose_growth.py  expansion vs intensification (small Earth Engine job)
+scripts/make_ntl_tiles.py    night-light frames -> PMTiles for the website
 docs/                    findings and key figures
 data/                  raw and processed data (not committed; see data/SOURCES.md)
 out/                   charts (not committed)

@@ -42,3 +42,4 @@ credentials.json
 !web/public/data/
 !web/public/data/**
 web/public/tiles/*.pmtiles
+web/public/tiles/ntl/

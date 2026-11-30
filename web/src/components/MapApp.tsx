@@ -12,6 +12,7 @@ import { PlaceLabels } from "@/lib/placeLabels";
 import type { Category, Lang, Metric, National, ProvinceProps, ProvinceSeries, Source, Theme } from "@/lib/types";
 import { BLUE_RAMPS, CATEGORY_COLORS, CATEGORY_LABELS, METRIC_BREAKS } from "@/lib/types";
 import IntroCard, { INTRO_KEY } from "./IntroCard";
+import NightLights from "./NightLights";
 import SidePanel from "./SidePanel";
 
 const TERRAIN_TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
@@ -116,13 +117,15 @@ export default function MapApp() {
   const [sources, setSources] = useState<Record<string, Source>>({});
   const [national, setNational] = useState<National | null>(null);
   const [showIntro, setShowIntro] = useState(false);
+  const [nlOn, setNlOn] = useState(() => urlParam("nl") === "1");
+  const [mapObj, setMapObj] = useState<MLMap | null>(null);
   const [controlsOpen, setControlsOpen] = useState(false);
 
   useEffect(() => {
     const p = params.current;
     let show = false;
     if (p.get("intro") === "1") show = true;
-    else if (p.get("intro") !== "0" && !p.get("province") && !p.get("view") && !p.get("lang")) {
+    else if (p.get("intro") !== "0" && !p.get("province") && !p.get("view") && !p.get("lang") && !p.get("nl")) {
       try { show = !localStorage.getItem(INTRO_KEY); } catch { show = true; }
     }
     if (show) setShowIntro(true);
@@ -261,6 +264,7 @@ export default function MapApp() {
         const hit = props.find((x) => x.id === p.get("province"));
         if (hit) map.once("idle", () => select(hit, false));
         map.once("idle", () => { document.documentElement.dataset.mapReady = "1"; });
+        setMapObj(map);
         setReady(true);
       });
       return () => {
@@ -318,12 +322,20 @@ export default function MapApp() {
     return () => window.removeEventListener("keydown", onKey);
   }, [select, showIntro, controlsOpen]);
 
+  // Night lights on: dim the province fills so the glow reads; restore when off.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    map.setPaintProperty("provinces-fill", "fill-opacity", nlOn ? 0.08 : fillOpacity(is3d));
+    map.setPaintProperty("provinces-hatch", "fill-opacity", nlOn ? 0.15 : 0.9);
+  }, [nlOn, ready, is3d]);
+
   const toggle3d = () => {
     const map = mapRef.current;
     if (!map) return;
     const next = !is3d;
     setIs3d(next);
-    map.setPaintProperty("provinces-fill", "fill-opacity", fillOpacity(next));
+    if (!nlOn) map.setPaintProperty("provinces-fill", "fill-opacity", fillOpacity(next));
     map.easeTo({ ...(next ? TILTED : HOME), duration: reducedMotion() ? 0 : 2200 });
   };
 
@@ -377,10 +389,10 @@ export default function MapApp() {
             {is3d ? "Flat view" : "3D Hindu Kush"}
           </button>
         </div>
-        <label className="flex items-center gap-2 text-xs text-ink-3">
-          <input type="checkbox" disabled aria-describedby="nl-note" /> Night-lights raster
-          <span id="nl-note" className="text-[0.68rem]">(coming soon)</span>
-        </label>
+        <button onClick={() => { setNlOn((v) => !v); setControlsOpen(false); }} aria-pressed={nlOn}
+                className={`w-full rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${nlOn ? "bg-[#f59e0b] text-[#1a1205]" : "bg-chip text-ink-2 hover:text-ink"}`}>
+          {nlOn ? "Night lights on (monthly NASA data)" : "Show night lights 2012–2026"}
+        </button>
       </div>
     </div>
   );
@@ -438,6 +450,9 @@ export default function MapApp() {
         </div>
       )}
 
+      {nlOn && mapObj && basemapOk !== null && (
+        <NightLights map={mapObj} theme={theme} lang={lang} basemapOk={basemapOk} onClose={() => setNlOn(false)} />
+      )}
       {selected && <SidePanel p={selected} series={series} sources={sources} onClose={() => select(null)} />}
       {showIntro && <IntroCard onClose={closeIntro} />}
     </div>
