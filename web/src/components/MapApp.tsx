@@ -28,6 +28,7 @@ const LANGS: { id: Lang; label: string; title: string }[] = [
   { id: "ps", label: "پښتو", title: "Map labels in Pashto. The basemap has no Pashto names (name:ps), so this shows local OSM names, which are often Pashto or Dari" },
 ];
 
+const fmtMonth = (m: string) => new Date(`${m}-15`).toLocaleString("en", { month: "short", year: "numeric" });
 const urlParam = (k: string) => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get(k));
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -425,6 +426,13 @@ export default function MapApp() {
                 to <b className="text-ink">+{national.national_pct_snpp.toFixed(0)}%</b> (Suomi NPP).</>
             )}
           </p>
+          {national?.latest && (
+            <p className="mt-1 text-[0.72rem] leading-snug text-ink-3 max-md:hidden"
+               title="Same provinces and rules as the headline, recomputed each month. The headline stays frozen at analysis-v1.">
+              Latest 12 months ({fmtMonth(national.latest.first)}–{fmtMonth(national.latest.last)}, updated monthly):{" "}
+              +{national.latest.pct_noaa20.toFixed(0)}% to +{national.latest.pct_snpp.toFixed(0)}%
+            </p>
+          )}
           <label className="mt-3 block text-[0.7rem] font-medium uppercase tracking-[0.1em] text-ink-3 max-md:sr-only" htmlFor="province-select">Find a province</label>
           <select id="province-select" className="mt-1 w-full rounded-lg border border-line bg-panel-solid px-2 py-1.5 text-sm text-ink"
                   value={selected?.id ?? ""} onChange={(e) => select(features.find((f) => f.id === e.target.value) ?? null)}>

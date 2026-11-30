@@ -26,6 +26,8 @@ FILES = [
     ("Main results", P / "provinces_settled_change_two_satellites.csv",
      "Per province: % and absolute change in settled light on both satellites, 95% intervals, category, share of national added light."),
     ("Main results", P / "national_light_annual.csv", "Annual national settled light, both satellites, with months used."),
+    ("Main results", P / "national_latest.csv",
+     "National change for the latest 12 months, both satellites (updated monthly; not part of analysis-v1)."),
     ("Main results", P / "drift_summary.csv", "Drift between the two satellites (national and three city cores)."),
     ("Monthly series", P / "provinces_settled_monthly.csv",
      "Suomi NPP, every province and month 2012–2026, settled pixels at 2%, 5% (main) and 10% built-up; coverage and outage flags."),

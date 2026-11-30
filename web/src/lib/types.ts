@@ -65,6 +65,8 @@ export type National = {
   post_window: string;
   national_pct_snpp: number;
   national_pct_noaa20: number;
+  /** Latest 12 months, recomputed each month; not part of analysis-v1. */
+  latest?: { first: string; last: string; pct_snpp: number; pct_noaa20: number } | null;
   relative_drift_pct_per_year: number;
   category_counts: Record<string, number>;
   analysis_tag: string;

@@ -10,6 +10,16 @@
   "not measurable": 4,
   "measurable darker": 1
  },
+ "latest": {
+  "first": "2025-11",
+  "last": "2026-10",
+  "pct_snpp": 24.2297,
+  "pct_noaa20": 15.7958,
+  "pct_snpp_lo": 19.642,
+  "pct_noaa20_lo": 10.3751,
+  "pct_snpp_hi": 30.6735,
+  "pct_noaa20_hi": 22.7576
+ },
  "analysis_tag": "analysis-v1",
  "repo": "https://github.com/janmojebrz/afghanistan-from-space",
  "findings": "https://github.com/janmojebrz/afghanistan-from-space/blob/analysis-v1/docs/findings_v2.md"

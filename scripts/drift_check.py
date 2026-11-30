@@ -62,6 +62,7 @@ def main():
     n_months, n_monthly, n_area, n_bgraw = sensor_tables(ncfg, project, n_start, a.offline, q, thr)
     end = min(s_months[-1], n_months[-1])
     n_monthly_all = n_monthly[n_monthly["month"] <= f"{end:%Y-%m}"]  # full series for the charts
+    s_monthly_all = s_monthly[s_monthly["month"] <= f"{end:%Y-%m}"]
     if pc.get("post_end"):  # comparison and drift pinned (config provinces.post_end)
         end = min(end, parse_month(pc["post_end"]))
     s_monthly = s_monthly[s_monthly["month"] <= f"{end:%Y-%m}"]
@@ -91,6 +92,14 @@ def main():
     s_adj, n_adj = drift.adjusted(s_monthly, s_bg), drift.adjusted(n_monthly, n_bg)
     national = {"snpp": drift.national_change_ci(s_adj, areas, meas, base, post),
                 "noaa20": drift.national_change_ci(n_adj, areas, meas, base, post)}
+
+    # --- latest 12 months, unpinned: a separate line that moves every month --
+    s_all_adj, n_all_adj = drift.adjusted(s_monthly_all, s_bg), drift.adjusted(n_monthly_all, n_bg)
+    latest_post = sorted(s_monthly_all["month"].unique())[-pc["post_months"]:]
+    latest = pd.DataFrame([{"sensor": k, "baseline_window": windows["baseline_label"],
+                            "latest_first": latest_post[0], "latest_last": latest_post[-1],
+                            **drift.national_change_ci(adj, areas, meas, base, latest_post)}
+                           for k, adj in [("snpp", s_all_adj), ("noaa20", n_all_adj)]])
 
     # --- drift: ratio of the two sensors over the same pixels ---------------
     ratio = drift.national_ratio_series(s_adj, n_adj, areas, meas)
@@ -146,6 +155,7 @@ def main():
     n_bgraw.to_csv(proc / "background_monthly_noaa20.csv", index=False)
     ratio.to_csv(proc / "drift_national_ratio_monthly.csv", index=False)
     summary.to_csv(proc / "drift_summary.csv", index=False)
+    latest.to_csv(proc / "national_latest.csv", index=False)  # not part of analysis-v1; same provinces and rules
     g = provinces.load_boundaries(cfg)
     plotting.category_map(g, cls, windows, thr, str(out / "provinces_change_map_settled.png"))
     plotting.category_bars(cls, national, windows, thr, str(out / "provinces_change_bars_settled.png"))

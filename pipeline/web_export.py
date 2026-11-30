@@ -134,6 +134,18 @@ def sources(cfg) -> list[dict]:
     return s
 
 
+def latest_12() -> dict | None:
+    """National change for the latest 12 months (moves monthly; the headline above stays analysis-v1)."""
+    f = PROC / "national_latest.csv"
+    if not f.exists():
+        return None
+    d = pd.read_csv(f).set_index("sensor")
+    return {"first": d.loc["snpp", "latest_first"], "last": d.loc["snpp", "latest_last"],
+            **{f"pct_{k}": clean(d.loc[k, "pct_change"]) for k in ("snpp", "noaa20")},
+            **{f"pct_{k}_lo": clean(d.loc[k, "ci95_low"]) for k in ("snpp", "noaa20")},
+            **{f"pct_{k}_hi": clean(d.loc[k, "ci95_high"]) for k in ("snpp", "noaa20")}}
+
+
 def main():
     cfg = load_config()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -207,6 +219,7 @@ def main():
         "national_pct_snpp": clean(nat["pct_change_snpp"]), "national_pct_noaa20": clean(nat["pct_change_noaa20"]),
         "relative_drift_pct_per_year": clean(nat["ratio_trend_pct_per_year"]),
         "category_counts": {k: int(v) for k, v in counts.items()},
+        "latest": latest_12(),
         "analysis_tag": "analysis-v1", "repo": REPO_URL,
         "findings": f"{REPO_URL}/blob/analysis-v1/docs/findings_v2.md"}, indent=1))
     (OUT / "sources.json").write_text(json.dumps({

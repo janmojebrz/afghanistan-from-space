@@ -21,6 +21,15 @@
   },
   {
    "group": "Main results",
+   "file": "national_latest.csv",
+   "url": "/data/csv/national_latest.csv",
+   "description": "National change for the latest 12 months, both satellites (updated monthly; not part of analysis-v1).",
+   "rows": 2,
+   "bytes": 369,
+   "sha256": "7a6b3dee719cd00b1ee3793c1d6d2f1bc56250c3500846064dfb790200921d02"
+  },
+  {
+   "group": "Main results",
    "file": "drift_summary.csv",
    "url": "/data/csv/drift_summary.csv",
    "description": "Drift between the two satellites (national and three city cores).",

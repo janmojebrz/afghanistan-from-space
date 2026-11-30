@@ -116,6 +116,7 @@ export default function Methods() {
               <li><b>Paired months:</b> only calendar months that are clean in both windows are compared, so seasons cancel. A province needs at least 9.</li>
               <li><b>Signal floor:</b> a % change is reported only when the baseline signal is at least 0.1 nW/cm²/sr (about twice the month-to-month noise).</li>
               <li><b>Uncertainty:</b> 95% bootstrap intervals over the paired months.</li>
+              <li><b>Latest 12 months:</b> the headline stays frozen at <code>analysis-v1</code> ({national.post_window}). A separate line on the map recomputes the same national comparison for the latest 12 months each month (<A href="/data/csv/national_latest.csv">national_latest.csv</A>).</li>
               <li><b>Absolute change:</b> reported next to every percentage, so dim places with big percentages do not dominate.</li>
             </ul>
           </Section>
