@@ -37,7 +37,7 @@ This creates the release `data-cache` (marked as a pre-release, "not a software 
 1. Sign in at <https://vercel.com> with **Continue with GitHub**. The Hobby plan doesn't ask for a card.
 2. **Add New… → Project → Import** `janmojebrz/afghanistan-from-space`.
 3. **Root Directory: `web`** (click Edit). Framework: Next.js (detected).
-4. **Environment Variables**: `NEXT_PUBLIC_TILES_BASE` = `https://janmojebrz.github.io/afghanistan-from-space` (no trailing slash).
+4. No environment variables are needed: production builds load tiles from `https://janmojebrz.github.io/afghanistan-from-space` (set `NEXT_PUBLIC_TILES_BASE` only to use another host).
 5. **Deploy**. Every later push to `main` redeploys.
 
 ## 3. Earth Engine service account (for the monthly update)
