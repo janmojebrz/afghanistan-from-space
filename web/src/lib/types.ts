@@ -73,11 +73,13 @@ export type National = {
 };
 
 export type Lang = "en" | "fa" | "ps";
+export type Theme = "dark" | "light";
+export type Metric = "pct" | "light";
 
 export const CATEGORY_COLORS: Record<Category, string> = {
-  "measurable brighter": "#2a78d6",
+  "measurable brighter": "#3987e5",
   "measurable darker": "#eb6834",
-  "no clear change": "#a3a29d",
+  "no clear change": "#8b8d93",
   "not measurable": "#e6e5e1",
 };
 
@@ -86,4 +88,16 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   "measurable darker": "Measurable darker",
   "no clear change": "No clear change",
   "not measurable": "Not measurable",
+};
+
+/** Sequential blues for "measurable brighter" provinces, 5 classes, weakest to strongest.
+ * Day theme: light to deep blue. Night theme: deep to light (glowing) blue, so the strongest
+ * brightening stays visible against the dark basemap. */
+export const BLUE_RAMPS: Record<"dark" | "light", string[]> = {
+  light: ["#b7d3f6", "#86b6ef", "#5598e7", "#2a78d6", "#1c5cab"],
+  dark: ["#2563b8", "#3987e5", "#6da7ec", "#9ec5f4", "#d6e7fc"],
+};
+export const METRIC_BREAKS: Record<Metric, { breaks: number[]; prop: string; label: string; fmt: (v: number) => string }> = {
+  pct: { breaks: [60, 90, 120, 200], prop: "pct_snpp", label: "% change (Suomi NPP)", fmt: (v) => `${v}%` },
+  light: { breaks: [10, 50, 120, 300], prop: "added_light_snpp", label: "Added light (nW/cm²/sr × km²)", fmt: (v) => `${v}` },
 };

@@ -1,5 +1,6 @@
 // Screenshot pages with the locally installed Google Chrome via the DevTools protocol
 // (no extra npm packages). Usage: node scripts/screenshot.mjs <url> <out.png> [width height scale waitMs]
+// Widths under 600 px emulate a phone (mobile viewport + touch).
 import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
 
@@ -26,7 +27,9 @@ try {
     if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
   });
   const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
-  await send("Emulation.setDeviceMetricsOverride", { width: +w, height: +h, deviceScaleFactor: +scale, mobile: false });
+  const mobile = +w < 600;
+  await send("Emulation.setDeviceMetricsOverride", { width: +w, height: +h, deviceScaleFactor: +scale, mobile });
+  if (mobile) await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
   await send("Page.enable");
   await send("Page.navigate", { url });
   for (let i = 0; i < 120; i++) {
