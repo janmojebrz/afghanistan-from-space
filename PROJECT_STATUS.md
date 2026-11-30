@@ -1,0 +1,57 @@
+# Project status
+
+*30 Nov 2026. The analysis is frozen at tag `analysis-v1`. The website runs locally and is not yet deployed.*
+
+## What's built
+
+- **Analysis pipeline:** NASA Black Marble night lights for Kabul and all 34 provinces, Apr 2012 to Oct 2026. Each month's dark-sky (airglow) background is subtracted, the light is measured over settled areas only (GHSL 2020 built-up ≥ 5%), and every result is cross-checked with a second satellite (NOAA-20).
+- **Validation:** GDP comparison, 14 documented power cuts, Herat/Balkh deep dive, and tests of why light outgrew GDP. Write-ups: [findings v1](docs/findings_v1.md), [findings v2](docs/findings_v2.md).
+- **Website (`web/`):** a 3D map with provinces in 4 categories, side panels with sourced numbers and monthly charts, English/Dari/Pashto labels, night and day themes, a first-visit intro, a phone layout, and a night-lights layer (2012–2026 time slider, Jul 2021 ↔ latest compare). Screenshots: `docs/screenshots/`.
+
+## Key numbers
+
+| | |
+|---|---|
+| National settled light, Aug 2020–Jul 2021 → Nov 2025–Oct 2026 | **+16%** (NOAA-20) to **+24%** (Suomi NPP) |
+| Categories (both satellites must agree) | 25 brighter · 1 darker (Parwan, −87%) · 4 no clear change · 4 not measurable |
+| Share of added light | Herat 32%, Balkh 24% |
+| 2020→2022 | light −28 to −30%, GDP −26% |
+| 2022→2024 | light +35 to +39%, GDP +4%, grid electricity −0.3% |
+| Drift between the satellites | 1.6%/yr (explains the gap between them, not the rise) |
+
+## File layout
+
+```
+config.yaml         settings (project, dates, quality rules, areas)
+pipeline/           analysis code (Earth Engine, cleaning, change, drift, events, web export, night-light frames)
+scripts/            entry points: kabul_lights, provinces, drift_check, validate, explain_growth, decompose_growth, make_ntl_tiles
+data/SOURCES.md     every dataset with source, licence, access date
+data/raw/events/    power_events.csv (hand-checked, committed)
+docs/               findings v1/v2, figures, screenshots
+web/                Next.js site; web/public/data/ = exported JSON (committed)
+```
+
+## How to run
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+earthengine authenticate && earthengine set_project afghanistan-516220
+.venv/bin/python scripts/provinces.py --offline --settled   # analysis tables from cache (no Earth Engine)
+.venv/bin/python scripts/drift_check.py --offline           # two-satellite categories
+.venv/bin/python -m pipeline.web_export                     # site data
+cd web && npm install && npm run dev                         # http://localhost:3000
+```
+
+Drop `--offline` to fetch new months from Earth Engine. Each script skips months already cached.
+
+## Large files (not in git) and how to rebuild them
+
+| What | Where | Size | Rebuild |
+|---|---|---|---|
+| Earth Engine results cache | `data/raw/ee_cache/` | 10 MB | the scripts above, without `--offline` (about 0.15–0.17 EECU-hours per country-month) |
+| Night-light GeoTIFFs | `data/raw/ntl_frames/` | 295 MB | `python -m pipeline.ntl_frames` (~26–30 EECU-hours for all 175 months) |
+| Night-light web tiles | `web/public/tiles/ntl/` | 20 MB (105 frames) | `python scripts/make_ntl_tiles.py` (local: GDAL + pmtiles) |
+| Basemap | `web/public/tiles/afghanistan.pmtiles` | 210 MB | `web/scripts/fetch-basemap.sh` (Protomaps build 20261129) |
+| Other raw downloads | `data/raw/{boundaries,worldbank,energy,wfp,osm}/` | small | download URLs in `data/SOURCES.md` |
+
+Tools: Python 3.12 venv, Node 24, Homebrew `pmtiles`, `gdal`, `tippecanoe`. Earth Engine project `afghanistan-516220` (free Community tier, 150 EECU-hours a month).
