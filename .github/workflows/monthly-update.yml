@@ -1,5 +1,5 @@
 # Monthly update: fetch the newest month(s) of night lights from Earth Engine, rebuild the
-# monthly tables, site data and map frames, upload new map tiles, and open a pull request.
+# monthly tables, site data and map frames, publish new map tiles, and open a pull request.
 #
 # The headline comparison stays pinned to tag analysis-v1 (config.yaml provinces.post_end), so
 # a run only extends the monthly series, charts and the map. Nothing reaches the site until the
@@ -7,9 +7,9 @@
 #
 # Needs these repository secrets (Settings → Secrets and variables → Actions):
 #   EE_SERVICE_ACCOUNT_KEY   JSON key of an Earth Engine service account in project afghanistan-516220
-#   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
-#                            Cloudflare R2 bucket that stores the pipeline cache and the map tiles
-# and "Allow GitHub Actions to create and approve pull requests" (Settings → Actions → General).
+# plus "Allow GitHub Actions to create and approve pull requests" (Settings → Actions → General)
+# and Pages source "GitHub Actions" (Settings → Pages). The pipeline cache and the tiles live as assets
+# of the release "data-cache" in this repository (no extra account; see deploy/README.md).
 
 name: Monthly update
 
@@ -29,10 +29,7 @@ concurrency:
 env:
   EE_PROJECT: afghanistan-516220
   PMTILES_VERSION: "1.31.2"
-  AWS_DEFAULT_REGION: auto
-  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-  R2: --endpoint-url https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   update:
@@ -61,8 +58,12 @@ jobs:
           printf '%s' "$KEY" > "$RUNNER_TEMP/ee-key.json"
           echo "EE_KEY_FILE=$RUNNER_TEMP/ee-key.json" >> "$GITHUB_ENV"
 
-      - name: Restore pipeline cache from R2
-        run: aws s3 sync $R2 "s3://${{ secrets.R2_BUCKET }}/pipeline/raw/" data/raw/ --no-progress --exclude "events/*"
+      - name: Restore pipeline cache and tiles (release data-cache)
+        run: |
+          gh release download data-cache --pattern raw-cache.tar.gz --pattern tiles.tar --dir "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/raw-cache.tar.gz" -C data/raw
+          tar -xf "$RUNNER_TEMP/tiles.tar" -C web/public
+          rm "$RUNNER_TEMP/raw-cache.tar.gz" "$RUNNER_TEMP/tiles.tar"
 
       - name: Fetch new months and rebuild tables
         run: |
@@ -74,10 +75,11 @@ jobs:
           python -m pipeline.web_export
           python scripts/export_downloads.py
 
-      - name: Save pipeline cache and new tiles to R2
+      - name: Save pipeline cache and tiles (release data-cache)
         run: |
-          aws s3 sync $R2 data/raw/ "s3://${{ secrets.R2_BUCKET }}/pipeline/raw/" --no-progress --exclude "events/*"
-          aws s3 sync $R2 web/public/tiles/ntl/ "s3://${{ secrets.R2_BUCKET }}/tiles/ntl/" --no-progress --size-only
+          tar -czf "$RUNNER_TEMP/raw-cache.tar.gz" --exclude "./events" -C data/raw .
+          tar -cf "$RUNNER_TEMP/tiles.tar" -C web/public tiles/afghanistan.pmtiles tiles/ntl
+          gh release upload data-cache "$RUNNER_TEMP/raw-cache.tar.gz" "$RUNNER_TEMP/tiles.tar" --clobber
 
       - name: Open a pull request
         env:
@@ -94,8 +96,16 @@ jobs:
           git push -f -u origin "$branch"
           gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base main --head "$branch" \
             --title "Monthly update: data through $latest" \
-            --body "Automatic monthly update (workflow run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Adds new months to the monthly series, charts and night-lights map. The headline comparison stays pinned to analysis-v1. New map tiles are already uploaded to R2; merging publishes the data."
+            --body "Automatic monthly update (workflow run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Adds new months to the monthly series, charts and night-lights map. The headline comparison stays pinned to analysis-v1. New map tiles are already on GitHub Pages (they are only new files, unused until this is merged); merging publishes the data."
 
       - name: Remove key
         if: always()
         run: rm -f "$RUNNER_TEMP/ee-key.json"
+
+  tiles:
+    needs: update
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages-tiles.yml

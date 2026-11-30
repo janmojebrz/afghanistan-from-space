@@ -1,7 +1,7 @@
 /**
  * Where the large tile files live. Locally they are served from web/public/tiles; in production they
- * are hosted outside Vercel (Cloudflare R2), set at build time with NEXT_PUBLIC_TILES_BASE, e.g.
- * https://tiles.example.org (no trailing slash). Paths passed in start with "/tiles/".
+ * are served by GitHub Pages (deploy/README.md), set at build time with NEXT_PUBLIC_TILES_BASE, e.g.
+ * https://janmojebrz.github.io/afghanistan-from-space (no trailing slash). Paths passed in start with "/tiles/".
  */
 export const TILES_BASE = (process.env.NEXT_PUBLIC_TILES_BASE ?? "").replace(/\/$/, "");
 export const tileUrl = (path: string) => `${TILES_BASE}${path}`;

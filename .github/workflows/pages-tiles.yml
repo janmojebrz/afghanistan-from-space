@@ -1,0 +1,39 @@
+# Publish the map tiles (release asset data-cache/tiles.tar) to GitHub Pages:
+# https://<owner>.github.io/<repo>/tiles/... GitHub Pages serves byte ranges and
+# Access-Control-Allow-Origin: *, which PMTiles needs. Limits: site ≤ 1 GB, ~100 GB/month bandwidth (soft).
+name: Publish tiles to GitHub Pages
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download tiles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download data-cache --repo "$GITHUB_REPOSITORY" --pattern tiles.tar --dir .
+          mkdir -p _site && tar -xf tiles.tar -C _site && rm tiles.tar
+          touch _site/.nojekyll
+          printf '<!doctype html><meta charset="utf-8"><title>Tiles</title><p>Map tiles for <a href="https://github.com/%s">%s</a>.</p>\n' "$GITHUB_REPOSITORY" "$GITHUB_REPOSITORY" > _site/index.html
+          du -sh _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,76 +1,68 @@
 # Deploying and the monthly update
 
-The site has two parts:
+No credit card is needed anywhere. Everything runs on two free services that use your existing GitHub sign-in:
 
-| Part | Size | Where | Why |
+| Part | Size | Where | Limits that matter |
 |---|---|---|---|
-| Next.js site (`web/`, incl. `web/public/data`) | ~17 MB | **Vercel** (free Hobby plan), built from GitHub | Builds on every push to `main` |
-| Map tiles: basemap `afghanistan.pmtiles` + 210 night-light files | ~320 MB | **Cloudflare R2** (free tier: 10 GB storage, no egress fees) | Too large for git and for Vercel's static files; PMTiles needs a host that serves byte ranges with CORS |
-| Pipeline cache (`data/raw/`: Earth Engine results, monthly GeoTIFFs) | ~310 MB | the same R2 bucket, under `pipeline/raw/` | The monthly GitHub Action needs it so it only fetches new months |
+| Next.js site (`web/`, incl. `web/public/data`) | ~18 MB | **Vercel** Hobby plan, built from GitHub (sign in with GitHub, no card) | 100 GB bandwidth/month; non-commercial use only |
+| Map tiles: basemap `afghanistan.pmtiles` (47 MB) + 210 night-light files (108 MB) | ~155 MB | **GitHub Pages** of this repository: `https://janmojebrz.github.io/afghanistan-from-space/tiles/…` | published site ≤ 1 GB; ~100 GB/month bandwidth (soft limit); each file < 100 MB |
+| Tile and pipeline-cache archives (`tiles.tar`, `raw-cache.tar.gz`) | ~155 MB + ~300 MB | **assets of the GitHub release `data-cache`** in this repository | ≤ 2 GB per file; public download |
 
-Why R2: zero egress fees (a map visit loads several MB of tiles), HTTP range requests and CORS work out of the
-box, and Protomaps documents it as the standard PMTiles host. GitHub Releases does not send CORS headers, and
-Cloudflare Pages has a 25 MB per-file limit (the basemap is 210 MB). Expected cost: $0 (about 0.65 GB of the 10 GB
-free storage; tile reads are far below the 10 million free requests a month).
+## Why GitHub Pages
 
-The site reads the tile host from `NEXT_PUBLIC_TILES_BASE` (see `web/src/lib/tiles.ts`). Locally it is empty and tiles
-come from `web/public/tiles/`.
+PMTiles needs a host that answers HTTP range requests and sends CORS headers. Tested on 30 Nov 2026:
 
-## 1. Earth Engine service account (for the monthly update)
+- **GitHub Pages: yes.** It returns `206 Partial Content` with `Accept-Ranges: bytes` and `Access-Control-Allow-Origin: *`. It's a CDN with no redirects, and it's free for public repositories.
+- **Hugging Face (datasets): works, but second choice.** It answers range requests with CORS, but every tile request first gets a `307` redirect (more latency per tile), it rate-limits anonymous requests, and it's built for ML data rather than websites.
+- **Inside the Vercel deployment: not chosen.** Vercel doesn't document range requests for static files, Hobby caps CLI uploads at 100 MB, and the tiles would have to be committed to git. Each monthly update would add them to the history permanently.
+- **Cloudflare R2: needs a card.** Cloudflare Pages allows at most 25 MB per file, and the basemap is 47 MB.
 
-In the Google Cloud console, project **afghanistan-516220**:
+**Shrinking the basemap.** The basemap is now cut at zoom 11 instead of 13, which takes it from 210 MB to 47 MB with the same area. Vector tiles stretch cleanly past their maximum zoom: streets and main labels still show at city zoom (checked at zoom 12.5 over Kabul), and only the smallest street names and buildings are lost. Night-light pixels are ~460 m, so they gain nothing from deeper basemap zoom. The analysis is unchanged.
+
+**Bandwidth in practice.** A visit loads roughly 5–15 MB of tiles, so 100 GB a month covers roughly 7,000–20,000 visits. GitHub's limit is soft: if a month goes far over, GitHub may email you; it does not bill you.
+
+## 1. Publish the tiles (from the Mac, once; I can run this for you)
+
+1. Turn on Pages for the repository: **github.com/janmojebrz/afghanistan-from-space → Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Run:
+
+```bash
+deploy/publish-data.sh
+```
+
+This creates the release `data-cache` (marked as a pre-release, "not a software release"), uploads `tiles.tar` and `raw-cache.tar.gz`, and starts the workflow **Publish tiles to GitHub Pages**. The tiles appear at `https://janmojebrz.github.io/afghanistan-from-space/tiles/afghanistan.pmtiles` a few minutes later.
+
+## 2. Vercel
+
+1. Sign in at <https://vercel.com> with **Continue with GitHub**. The Hobby plan doesn't ask for a card.
+2. **Add New… → Project → Import** `janmojebrz/afghanistan-from-space`.
+3. **Root Directory: `web`** (click Edit). Framework: Next.js (detected).
+4. **Environment Variables**: `NEXT_PUBLIC_TILES_BASE` = `https://janmojebrz.github.io/afghanistan-from-space` (no trailing slash).
+5. **Deploy**. Every later push to `main` redeploys.
+
+## 3. Earth Engine service account (for the monthly update)
+
+In the Google Cloud console, project **afghanistan-516220** (no billing is needed for noncommercial Earth Engine):
 
 1. Open <https://console.cloud.google.com/iam-admin/serviceaccounts?project=afghanistan-516220>.
 2. Click **+ Create service account**. Name: `github-monthly-update`. Click **Create and continue**.
-3. Under **Grant this service account access**, add the role **Earth Engine Resource Viewer**, then **+ Add another role**
-   and add **Service Usage Consumer**. Click **Continue**, then **Done**.
-4. Click the new account's email, open the **Keys** tab, **Add key → Create new key → JSON → Create**. A `.json` file downloads.
-5. On GitHub: repository **Settings → Secrets and variables → Actions → New repository secret**.
-   Name `EE_SERVICE_ACCOUNT_KEY`; value: open the `.json` file in TextEdit, copy everything, paste. **Add secret**.
-6. Delete the downloaded `.json` file (and empty the Bin). The key now lives only in GitHub's encrypted secrets.
-7. **Settings → Actions → General → Workflow permissions**: tick **Allow GitHub Actions to create and approve pull requests**, then **Save**.
+3. Add the role **Earth Engine Resource Viewer**, then **+ Add another role** → **Service Usage Consumer**. **Continue**, **Done**.
+4. Click the new account's email → **Keys** tab → **Add key → Create new key → JSON → Create**. A `.json` file downloads.
+5. On GitHub: repository **Settings → Secrets and variables → Actions → New repository secret**. Name
+   `EE_SERVICE_ACCOUNT_KEY`; value: open the `.json` file in TextEdit, copy everything, paste. **Add secret**.
+6. Delete the downloaded `.json` file and empty the Bin.
+7. **Settings → Actions → General → Workflow permissions**: tick **Allow GitHub Actions to create and approve pull requests**, **Save**.
 
-If the first run fails with a permission error from Earth Engine, change the role in step 3 to **Earth Engine Resource Writer**.
+If the first run fails with an Earth Engine permission error, change the role in step 3 to **Earth Engine Resource Writer**.
 
-## 2. Cloudflare R2 bucket
+## 4. Monthly update
 
-1. Sign in or sign up at <https://dash.cloudflare.com> (free plan).
-2. Left menu **R2 Object Storage**. Cloudflare may ask you to add a payment method before the first bucket; the free tier
-   still applies and this project stays far inside it.
-3. **Create bucket**. Name: `afghanistan-from-space`. Location: Automatic. **Create bucket**.
-4. In the bucket: **Settings → Public access → R2.dev subdomain → Allow**. Copy the `https://pub-….r2.dev` URL.
-   (Cloudflare rate-limits r2.dev URLs; if the site gets real traffic, connect a custom domain here instead.)
-5. **Settings → CORS policy → Add CORS policy**, paste the contents of `deploy/r2-cors.json`, **Save**.
-6. Back on the R2 overview: **Manage R2 API tokens → Create API token**. Permission **Object Read & Write**, apply to
-   the bucket `afghanistan-from-space` only. **Create**. Copy the **Access Key ID**, the **Secret Access Key** and your
-   **Account ID** (shown on the R2 overview page).
-7. On GitHub, add four more repository secrets: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and
-   `R2_BUCKET` = `afghanistan-from-space`.
+`.github/workflows/monthly-update.yml` runs on the 12th of each month, or on demand from the **Actions** tab. Each run:
 
-## 3. Upload the tiles and the pipeline cache (from the Mac, once)
+1. downloads `raw-cache.tar.gz` and `tiles.tar` from the release;
+2. fetches only the new months from Earth Engine (about 0.7 EECU-hours each);
+3. rebuilds the tables, site data and new map frames;
+4. uploads both archives again and republishes the tiles to Pages;
+5. opens a pull request.
 
-Needs `rclone` (`brew install rclone`). Make an `r2` remote with your keys (type this yourself; the keys stay on your Mac):
-
-```bash
-rclone config create r2 s3 provider Cloudflare access_key_id YOUR_ACCESS_KEY_ID secret_access_key YOUR_SECRET_ACCESS_KEY endpoint https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com acl private
-```
-
-```bash
-deploy/upload-to-r2.sh
-```
-
-## 4. Vercel
-
-1. Sign in at <https://vercel.com> with **Continue with GitHub**.
-2. **Add New… → Project → Import** `janmojebrz/afghanistan-from-space`.
-3. **Root Directory: `web`** (click Edit). Framework: Next.js (detected).
-4. **Environment Variables**: `NEXT_PUBLIC_TILES_BASE` = the r2.dev URL from step 2.4 (no trailing slash).
-5. **Deploy**. Every later push to `main` redeploys.
-
-## 5. Monthly update
-
-`.github/workflows/monthly-update.yml` runs on the 12th of each month (and on demand from the **Actions** tab):
-it restores `data/raw/` from R2, fetches only the new months from Earth Engine (about 0.7 EECU-hours each),
-rebuilds the tables, site data and new map frames, uploads new tiles and the cache to R2, and opens a pull request.
-The headline comparison stays pinned to tag `analysis-v1` (`config.yaml` → `provinces.post_end`), so a run extends
-the monthly series, charts and map only. Merging the pull request publishes it.
+The headline comparison stays pinned to tag `analysis-v1` (`config.yaml` → `provinces.post_end`). Only the monthly series, the charts, the map and the separate "latest 12 months" line move. Merging the pull request publishes the new data. No secrets are needed beyond `EE_SERVICE_ACCOUNT_KEY`: the workflow uses the repository's own token for the release and Pages.
