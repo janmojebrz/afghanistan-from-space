@@ -220,7 +220,7 @@ export default function MapApp() {
       map.addControl(new NavigationControl({ visualizePitch: true }), "top-right");
       map.addControl(new ScaleControl({ unit: "metric" }), "bottom-right");
       map.addControl(new AttributionControl({ compact: true,
-        customAttribution: 'Data: NASA Black Marble · GHSL · geoBoundaries — <a href="https://github.com/janmojebrz/afghanistan-from-space">sources</a>' }), "bottom-right");
+        customAttribution: 'Data: NASA Black Marble · GHSL · geoBoundaries — <a href="/methods#sources">sources</a>' }), "bottom-right");
 
       map.on("load", async () => {
         const sym = firstSymbolId(map);
@@ -435,6 +435,7 @@ export default function MapApp() {
                   className="mt-2 w-full rounded-lg border border-line px-2 py-1.5 text-xs font-semibold text-ink hover:bg-chip disabled:opacity-50">
             Take the 2-minute tour
           </button>
+          <a href="/methods" className="mt-2 block text-center text-xs text-accent underline hover:opacity-80">Methods &amp; data downloads</a>
         </div>
       </header>
 

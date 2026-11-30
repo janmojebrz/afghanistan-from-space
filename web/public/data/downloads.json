@@ -1,0 +1,140 @@
+{
+ "analysis_tag": "analysis-v1",
+ "files": [
+  {
+   "group": "Main results",
+   "file": "provinces_settled_change_two_satellites.csv",
+   "url": "/data/csv/provinces_settled_change_two_satellites.csv",
+   "description": "Per province: % and absolute change in settled light on both satellites, 95% intervals, category, share of national added light.",
+   "rows": 34,
+   "bytes": 14012,
+   "sha256": "7259b0505b86b575e3418cb1db485d50b6b20bab07d52121446770d26ac54bac"
+  },
+  {
+   "group": "Main results",
+   "file": "national_light_annual.csv",
+   "url": "/data/csv/national_light_annual.csv",
+   "description": "Annual national settled light, both satellites, with months used.",
+   "rows": 15,
+   "bytes": 996,
+   "sha256": "1390e8b01de74b59fb05af7153cc6eb02636d806aa742328f24b6ce399e277cf"
+  },
+  {
+   "group": "Main results",
+   "file": "drift_summary.csv",
+   "url": "/data/csv/drift_summary.csv",
+   "description": "Drift between the two satellites (national and three city cores).",
+   "rows": 5,
+   "bytes": 723,
+   "sha256": "bbbf00b691a794d75aa069cff5e524bff80a2b58711e82c25c43e926f5001ae5"
+  },
+  {
+   "group": "Monthly series",
+   "file": "provinces_settled_monthly.csv",
+   "url": "/data/csv/provinces_settled_monthly.csv",
+   "description": "Suomi NPP, every province and month 2012–2026, settled pixels at 2%, 5% (main) and 10% built-up; coverage and outage flags.",
+   "rows": 17850,
+   "bytes": 1325090,
+   "sha256": "d8e5aca56683efa6a55174b605565fb44ad211d807a357d52d7f41d59a6fc180"
+  },
+  {
+   "group": "Monthly series",
+   "file": "provinces_settled_monthly_noaa20.csv",
+   "url": "/data/csv/provinces_settled_monthly_noaa20.csv",
+   "description": "NOAA-20, the same table from Sep 2019.",
+   "rows": 3604,
+   "bytes": 231867,
+   "sha256": "3ba95d4554425e708f49ea6281871b09a1eeb8486d735f05eabfea6e035e42a8"
+  },
+  {
+   "group": "Monthly series",
+   "file": "background_monthly.csv",
+   "url": "/data/csv/background_monthly.csv",
+   "description": "Monthly dark-sky (airglow) background over the desert reference boxes, Suomi NPP.",
+   "rows": 350,
+   "bytes": 22721,
+   "sha256": "d5b5c33ed7b076b1e8d95cc152c176434c27f8c1e4cc457272e883210022198c"
+  },
+  {
+   "group": "Monthly series",
+   "file": "background_monthly_noaa20.csv",
+   "url": "/data/csv/background_monthly_noaa20.csv",
+   "description": "The same background for NOAA-20.",
+   "rows": 212,
+   "bytes": 12238,
+   "sha256": "3e2ebafbe1a800682f5a59a7461e73dbdf46193899585c872592e6b4b8c376e2"
+  },
+  {
+   "group": "Monthly series",
+   "file": "drift_national_ratio_monthly.csv",
+   "url": "/data/csv/drift_national_ratio_monthly.csv",
+   "description": "Monthly Suomi NPP / NOAA-20 ratio of national settled light.",
+   "rows": 85,
+   "bytes": 7442,
+   "sha256": "b274698925c679af73ad2c6c40b0db93e28943bc04d9eec805364a0cd9dc6bf8"
+  },
+  {
+   "group": "Validation",
+   "file": "gdp_vs_light.csv",
+   "url": "/data/csv/gdp_vs_light.csv",
+   "description": "Annual light vs World Bank GDP (constant 2015 US$), index 2020 = 100.",
+   "rows": 15,
+   "bytes": 1534,
+   "sha256": "b60724acac0e28575693e4108aac7973bf0a509059d816fd6b5910706fb16649"
+  },
+  {
+   "group": "Validation",
+   "file": "supply_vs_light.csv",
+   "url": "/data/csv/supply_vs_light.csv",
+   "description": "Annual light vs grid electricity supply, imports and domestic generation (Ember).",
+   "rows": 15,
+   "bytes": 1747,
+   "sha256": "a40b6f854ee1125f41488409d9510ca8d20dc4f49ea7745066a6ee4dc25d14ca"
+  },
+  {
+   "group": "Validation",
+   "file": "prices_vs_light.csv",
+   "url": "/data/csv/prices_vs_light.csv",
+   "description": "Monthly light vs WFP diesel and wheat-flour prices, Herat, Mazar and Kabul.",
+   "rows": 285,
+   "bytes": 19548,
+   "sha256": "d350a21de5c30b01336ac29e0bd5d29b80d63f9796a139e51846e490377510d3"
+  },
+  {
+   "group": "Validation",
+   "file": "growth_decomposition.csv",
+   "url": "/data/csv/growth_decomposition.csv",
+   "description": "Herat, Balkh, Kabul: gain split into newly lit vs already-lit pixels, three thresholds, both satellites.",
+   "rows": 18,
+   "bytes": 10676,
+   "sha256": "d55f68b0f4109bb09780e87766d1a8c1e7bd92068e2be3c758f0cc0f30b11da2"
+  },
+  {
+   "group": "Validation",
+   "file": "herat_balkh_summary.csv",
+   "url": "/data/csv/herat_balkh_summary.csv",
+   "description": "Herat and Balkh growth summary.",
+   "rows": 4,
+   "bytes": 926,
+   "sha256": "ef6f5ef3179392cbb6941024af1f18cfd6d265079154234bbd38051ea22354db"
+  },
+  {
+   "group": "Validation",
+   "file": "outage_detectability.csv",
+   "url": "/data/csv/outage_detectability.csv",
+   "description": "Whether each documented power cut shows up as a dip.",
+   "rows": 118,
+   "bytes": 11725,
+   "sha256": "d66538834e55a88cbb26416607bdf1bd3d2ee2ee348828537b5a276b029e6eaf"
+  },
+  {
+   "group": "Validation",
+   "file": "power_events.csv",
+   "url": "/data/csv/power_events.csv",
+   "description": "14 documented power cuts 2016–2026, each with its source URL.",
+   "rows": 15,
+   "bytes": 6765,
+   "sha256": "6a28334f2c44c1841a63f98f904040c9c4252ec3cefa60f915b44db9ec5e14c2"
+  }
+ ]
+}

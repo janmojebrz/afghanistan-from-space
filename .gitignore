@@ -43,3 +43,7 @@ credentials.json
 !web/public/data/**
 web/public/tiles/*.pmtiles
 web/public/tiles/ntl/
+
+# Analysis tables published on the Methods & Data page (scripts/export_downloads.py)
+!web/public/data/csv/
+!web/public/data/csv/*.csv

@@ -60,7 +60,7 @@ const STOPS: Stop[] = [
   { title: "Explore",
     body: <>Press play to watch 2012–2026, switch between Light and Change, zoom into any city for the real ~460 m pixels,
       or click a province for its numbers and sources.</>,
-    sources: [SRC.v1, SRC.v2], view: { center: [66.6, 34.2], zoom: 5.6 }, nl: { mode: "light", frame: "latest" } },
+    sources: [SRC.method, SRC.v1, SRC.v2], view: { center: [66.6, 34.2], zoom: 5.6 }, nl: { mode: "light", frame: "latest" } },
 ];
 
 function GapChart() {
