@@ -1,9 +1,10 @@
 import { layers, namedFlavor } from "@protomaps/basemaps";
+import { pmtilesUrl } from "./tiles";
 import type { ExpressionSpecification, LayerSpecification, Map as MLMap } from "maplibre-gl";
 import type { Lang, Theme } from "./types";
 
 export const BASEMAP_SOURCE = "protomaps";
-export const BASEMAP_URL = "pmtiles:///tiles/afghanistan.pmtiles";
+export const BASEMAP_URL = pmtilesUrl("/tiles/afghanistan.pmtiles");
 
 /*
  * Labels and scripts

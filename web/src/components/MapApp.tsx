@@ -9,10 +9,12 @@ import { Protocol } from "pmtiles";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BASEMAP_SOURCE, BASEMAP_URL, basemapLayers, majorRoadsLayer, replaceBasemap } from "@/lib/basemap";
 import { PlaceLabels } from "@/lib/placeLabels";
+import { tileUrl } from "@/lib/tiles";
 import type { Category, Lang, Metric, National, ProvinceProps, ProvinceSeries, Source, Theme } from "@/lib/types";
 import { BLUE_RAMPS, CATEGORY_COLORS, CATEGORY_LABELS, METRIC_BREAKS } from "@/lib/types";
 import IntroCard, { INTRO_KEY } from "./IntroCard";
-import NightLights from "./NightLights";
+import NightLights, { type NlDrive } from "./NightLights";
+import Tour from "./Tour";
 import SidePanel from "./SidePanel";
 
 const TERRAIN_TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
@@ -120,6 +122,16 @@ export default function MapApp() {
   const [nlOn, setNlOn] = useState(() => urlParam("nl") === "1");
   const [mapObj, setMapObj] = useState<MLMap | null>(null);
   const [controlsOpen, setControlsOpen] = useState(false);
+  const [touring, setTouring] = useState(false);
+  const [drive, setDrive] = useState<NlDrive | null>(null);
+  const driveKey = useRef(0);
+  const onDrive = useCallback((d: Omit<NlDrive, "key">) => { setNlOn(true); setDrive({ ...d, key: ++driveKey.current }); }, []);
+  const startTour = useCallback(() => {
+    setShowIntro(false);
+    try { localStorage.setItem(INTRO_KEY, "1"); } catch { /* storage unavailable */ }
+    setControlsOpen(false);
+    setTouring(true);
+  }, []);
 
   useEffect(() => {
     const p = params.current;
@@ -273,7 +285,7 @@ export default function MapApp() {
       };
     };
 
-    fetch("/tiles/afghanistan.pmtiles", { method: "HEAD" })
+    fetch(tileUrl("/tiles/afghanistan.pmtiles"), { method: "HEAD" })
       .then((r) => r.ok).catch(() => false)
       .then((ok) => { if (!cancelled) { setBasemapOk(ok); cleanup = initMap(ok); } });
     return () => { cancelled = true; cleanup(); };
@@ -314,13 +326,13 @@ export default function MapApp() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || showIntro) return;
+      if (e.key !== "Escape" || showIntro || touring) return;
       if (controlsOpen) setControlsOpen(false);
       else select(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [select, showIntro, controlsOpen]);
+  }, [select, showIntro, controlsOpen, touring]);
 
   // Night lights on: dim the province fills so the glow reads; restore when off.
   useEffect(() => {
@@ -403,7 +415,7 @@ export default function MapApp() {
         <div ref={container} className="h-full w-full" aria-label="Map of Afghanistan by province" role="region" />
       </div>
 
-      <header className="pointer-events-none absolute left-3 right-14 top-3 z-10 md:right-auto md:w-[400px]">
+      <header hidden={touring} className="pointer-events-none absolute left-3 right-14 top-3 z-10 md:right-auto md:w-[400px]">
         <div className="pointer-events-auto rounded-2xl border border-line bg-panel p-4 shadow-xl backdrop-blur-md">
           <h1 className="text-[1.05rem] font-semibold tracking-tight text-ink">Afghanistan from Space</h1>
           <p className="mt-1 text-[0.85rem] leading-snug text-ink-2 max-md:hidden">
@@ -419,14 +431,18 @@ export default function MapApp() {
             <option value="">{features.length ? "Select a province…" : "Loading…"}</option>
             {features.map((f) => <option key={f.id} value={f.id}>{f.name_en}</option>)}
           </select>
+          <button onClick={startTour} disabled={!mapObj}
+                  className="mt-2 w-full rounded-lg border border-line px-2 py-1.5 text-xs font-semibold text-ink hover:bg-chip disabled:opacity-50">
+            Take the 2-minute tour
+          </button>
         </div>
       </header>
 
       {/* Desktop: legend + settings card. Phone: a button that opens the same card as a bottom sheet. */}
-      <div className="absolute bottom-8 left-3 z-10 w-[300px] rounded-2xl border border-line bg-panel p-4 shadow-xl backdrop-blur-md max-md:hidden">
+      <div className={`absolute bottom-8 left-3 z-10 w-[300px] rounded-2xl border border-line bg-panel p-4 shadow-xl backdrop-blur-md max-md:hidden ${touring ? "hidden" : ""}`}>
         {controls}
       </div>
-      {!selected && (
+      {!selected && !touring && (
         <button onClick={() => setControlsOpen(true)} aria-expanded={controlsOpen} aria-controls="mobile-controls"
                 className="absolute bottom-10 left-3 z-10 rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium text-ink shadow-xl backdrop-blur-md md:hidden">
           Legend & settings
@@ -451,10 +467,12 @@ export default function MapApp() {
       )}
 
       {nlOn && mapObj && basemapOk !== null && (
-        <NightLights map={mapObj} theme={theme} lang={lang} basemapOk={basemapOk} onClose={() => setNlOn(false)} />
+        <NightLights map={mapObj} theme={theme} lang={lang} basemapOk={basemapOk} drive={drive} compact={touring}
+                     onClose={() => { setNlOn(false); setDrive(null); }} />
       )}
-      {selected && <SidePanel p={selected} series={series} sources={sources} onClose={() => select(null)} />}
-      {showIntro && <IntroCard onClose={closeIntro} />}
+      {selected && !touring && <SidePanel p={selected} series={series} sources={sources} onClose={() => select(null)} />}
+      {touring && mapObj && <Tour map={mapObj} onDrive={onDrive} onClose={() => setTouring(false)} />}
+      {showIntro && <IntroCard onClose={closeIntro} onTour={startTour} />}
     </div>
   );
 }

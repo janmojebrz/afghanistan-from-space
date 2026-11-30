@@ -134,13 +134,18 @@ Results: [docs/findings_v2.md](docs/findings_v2.md).
 
 ```bash
 python -m pipeline.ntl_frames          # Earth Engine: one GeoTIFF per month, 2012-04 to latest (cached; ~0.15 EECU-h each)
-python scripts/make_ntl_tiles.py       # local: mask, colour, PMTiles -> web/public/tiles/ntl/ (not committed)
+python scripts/make_ntl_tiles.py       # local, no Earth Engine: display tiles -> web/public/tiles/ntl/ (not committed)
 ```
 
-- **Frames:** each monthly frame uses the same composite as the analysis (VNP46A2, quality/cloud/snow masks, ≥ 3 clear nights, per-pixel median), with that month's dark-sky background subtracted. It is masked to settled pixels (GHSL 2020 built-up ≥ 5%), clipped to Afghanistan, and kept on the native 15″ grid (~460 m; nothing finer is invented).
-- **Web frames:** quarterly before 2021 (per-pixel median of the quarter's monthly frames) and monthly from 2021.
-- **Colour:** one fixed log scale for all frames (0.5–80 nW/cm²/sr), black → red → orange → white, so frames are comparable.
-- **Frame list:** `web/public/data/ntl_frames.json` lists each frame with its NASA collection ID, date range and subtracted background.
+**Display smoothed for visibility; analysis uses unsmoothed data.** The map layer is for viewing only and feeds nothing back into the numbers.
+
+- **Source frames:** each monthly GeoTIFF uses the same composite as the analysis (VNP46A2, quality/cloud/snow masks, ≥ 3 clear nights, per-pixel median) with that month's dark-sky background subtracted, clipped to Afghanistan on the native 15″ grid (~460 m).
+- **Web frames:** quarterly before 2021 and monthly from 2021. Each is the per-pixel mean of 3 monthly frames (the quarter, or the trailing 3 months), which removes most of the month-to-month flicker from cloud and snow gaps.
+- **Not limited to the settled mask:** the display shows all light ≥ 0.5 nW/cm²/sr, so villages and roads outside the GHSL 2020 mask are visible. (The analysis uses settled pixels only.)
+- **Colour:** one fixed log scale for all frames (0.5–80 nW/cm²/sr). Zoom 4–8 adds a soft glow (a blurred copy); zoom 9 and closer shows the real pixels, unblurred.
+- **Change mode:** each pixel's 3-month mean vs its own Aug 2020–Jul 2021 mean, log₂ ratio capped at ±2 (¼× to 4×): cyan brighter, red darker, grey little change; only where either is ≥ 1 nW/cm²/sr.
+- **Circles at country zoom:** connected lit areas (Jan 2021–Oct 2026 mean ≥ 1 nW/cm²/sr), each sized by its total light in the frame (`web/public/data/ntl_places.json`); faded when fewer than 70% of its pixels had clear nights.
+- **Frame list:** `web/public/data/ntl_frames.json` lists each frame with its NASA collection ID, date ranges and subtracted backgrounds.
 
 ## Repository layout
 

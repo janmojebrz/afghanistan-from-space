@@ -3,13 +3,13 @@
 Each monthly frame is the analysis composite (VNP46A2 DNB_BRDF_Corrected_NTL,
 Mandatory_Quality_Flag <= 1, cloud bits 6-7 <= 1, Snow_Flag == 0, >= 3 clean
 nights, per-pixel median), minus that month's dark-sky background
-(data/processed/background_monthly.csv), masked to settled pixels (GHSL 2020
-built-up >= 5%, the analysis mask) and clipped to Afghanistan. Exported on the
-native 15 arc-second grid (no upsampling) as int16 GeoTIFF: radiance x 100
-(nW/cm2/sr), -1 = no data (not settled, or < 3 clean nights).
+(data/processed/background_monthly.csv), clipped to Afghanistan. Not masked:
+the settled mask (GHSL 2020 built-up >= 5%) is saved alongside as
+settled_mask.tif. Exported on the native 15 arc-second grid (no upsampling) as
+int16 GeoTIFF: radiance x 100 (nW/cm2/sr), -1 = no data (< 3 clean nights).
 
-Quarterly frames (used before 2021) are the per-pixel median of the clean
-monthly frames of the quarter, computed locally from the monthly GeoTIFFs.
+Display frames for the website (3-month means, quarterly before 2021) are
+made locally from these GeoTIFFs by scripts/make_ntl_tiles.py.
 
     python -m pipeline.ntl_frames                # fetch months not yet downloaded
     python -m pipeline.ntl_frames --months 2026-10 --profile   # pilot

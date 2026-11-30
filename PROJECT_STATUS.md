@@ -6,7 +6,7 @@
 
 - **Analysis pipeline:** NASA Black Marble night lights for Kabul and all 34 provinces, Apr 2012 to Oct 2026. Each month's dark-sky (airglow) background is subtracted, the light is measured over settled areas only (GHSL 2020 built-up ≥ 5%), and every result is cross-checked with a second satellite (NOAA-20).
 - **Validation:** GDP comparison, 14 documented power cuts, Herat/Balkh deep dive, and tests of why light outgrew GDP. Write-ups: [findings v1](docs/findings_v1.md), [findings v2](docs/findings_v2.md).
-- **Website (`web/`):** a 3D map with provinces in 4 categories, side panels with sourced numbers and monthly charts, English/Dari/Pashto labels, night and day themes, a first-visit intro, a phone layout, and a night-lights layer (2012–2026 time slider, Jul 2021 ↔ latest compare). Screenshots: `docs/screenshots/`.
+- **Website (`web/`):** a 3D map with provinces in 4 categories, side panels with sourced numbers and monthly charts, English/Dari/Pashto labels, night and day themes, a first-visit intro, a phone layout, and a night-lights layer (2012–2026 time slider with crossfades, 3-month display smoothing, soft glow, glowing circles at country zoom and real pixels at city zoom, a Light/Change switch, Jul 2021 ↔ latest compare). A 6-stop guided tour with a source on every claim. Screenshots: `docs/screenshots/`.
 
 ## Key numbers
 
@@ -50,7 +50,7 @@ Drop `--offline` to fetch new months from Earth Engine. Each script skips months
 |---|---|---|---|
 | Earth Engine results cache | `data/raw/ee_cache/` | 10 MB | the scripts above, without `--offline` (about 0.15–0.17 EECU-hours per country-month) |
 | Night-light GeoTIFFs | `data/raw/ntl_frames/` | 295 MB | `python -m pipeline.ntl_frames` (~26–30 EECU-hours for all 175 months) |
-| Night-light web tiles | `web/public/tiles/ntl/` | 20 MB (105 frames) | `python scripts/make_ntl_tiles.py` (local: GDAL + pmtiles) |
+| Night-light web tiles | `web/public/tiles/ntl/` | 108 MB (105 frames × light + change) | `python scripts/make_ntl_tiles.py` (local, no Earth Engine: GDAL + pmtiles, about 10 min with 4 parallel `--only` runs) |
 | Basemap | `web/public/tiles/afghanistan.pmtiles` | 210 MB | `web/scripts/fetch-basemap.sh` (Protomaps build 20261129) |
 | Other raw downloads | `data/raw/{boundaries,worldbank,energy,wfp,osm}/` | small | download URLs in `data/SOURCES.md` |
 
@@ -58,4 +58,9 @@ Tools: Python 3.12 venv, Node 24, Homebrew `pmtiles`, `gdal`, `tippecanoe`. Eart
 
 ## Open items
 
-Deploy the site (needs about 230 MB of static tiles hosted); the guided tour (placeholder button); Pashto basemap labels (the OpenStreetMap build has no `name:ps`); a monthly update job (new months, tiles, site data).
+Deploy the site (needs about 320 MB of static tiles hosted); Pashto basemap labels (the OpenStreetMap build has no `name:ps`); a monthly update job (new months, tiles, site data).
+
+## Roadmap progress ([ROADMAP.md](ROADMAP.md))
+
+1. **Night-lights redesign: done.** Built from the existing GeoTIFFs, no Earth Engine. The display is not limited to the settled mask (the GeoTIFFs were never masked, so this cost 0 compute hours).
+2. **Guided tour: done.** 6 stops (overview, Kabul dip, Herat and Mazar, Parwan/Bagram, the GDP gap, explore); "Take the tour" in the intro and the header.

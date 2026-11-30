@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export const INTRO_KEY = "afs-intro-seen-v1";
 
-export default function IntroCard({ onClose }: { onClose: () => void }) {
+export default function IntroCard({ onClose, onTour }: { onClose: () => void; onTour: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [tourNote, setTourNote] = useState(false);
 
   useEffect(() => {
     ref.current?.querySelector<HTMLButtonElement>("button[data-primary]")?.focus();
@@ -34,12 +33,11 @@ export default function IntroCard({ onClose }: { onClose: () => void }) {
                   className="rounded-xl bg-chip-active px-5 py-3 text-sm font-semibold text-chip-active-ink hover:opacity-90">
             Explore the map
           </button>
-          <button onClick={() => setTourNote(true)} aria-describedby={tourNote ? "tour-note" : undefined}
+          <button onClick={onTour}
                   className="rounded-xl border border-line px-5 py-3 text-sm font-semibold text-ink hover:bg-chip">
             Take the tour
           </button>
         </div>
-        {tourNote && <p id="tour-note" role="status" className="mt-3 text-sm text-ink-3">The guided tour is coming soon. For now, click any province.</p>}
         <p className="mt-5 text-xs leading-snug text-ink-3">
           Comparison: Aug 2020–Jul 2021 vs Nov 2025–Oct 2026. Data: NASA Black Marble (Suomi NPP, NOAA-20), GHSL, geoBoundaries, World Bank, Ember.
         </p>
