@@ -1,5 +1,7 @@
 # Afghanistan from Space
 
+**Live site: <https://afghanistan-from-space.vercel.app>** · [Methods & data](https://afghanistan-from-space.vercel.app/methods)
+
 Afghanistan's economy has been hard to measure since August 2021, when the Taliban took power and much official data collection stopped. This project uses NASA's Black Marble nighttime-lights satellite data as an independent signal. It builds monthly, quality-filtered composites of nighttime radiance over Kabul (city and province) and all 34 provinces from April 2012 to the latest complete month, and tracks them against a 2019 baseline. Everything runs in Google Earth Engine from one config file, and every quality filter and area boundary is explicit, so results can be reproduced and checked.
 
 ![Kabul nighttime lights](https://raw.githubusercontent.com/janmojebrz/afghanistan-from-space/main/docs/kabul_lights_trend.png)

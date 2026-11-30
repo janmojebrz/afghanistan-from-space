@@ -1,6 +1,6 @@
 # Project status
 
-*30 Nov 2026. The analysis is frozen at tag `analysis-v1`. The website runs locally and is not yet deployed.*
+*30 Nov 2026. The analysis is frozen at tag `analysis-v1`. The website is live at <https://afghanistan-from-space.vercel.app> (tiles on GitHub Pages).*
 
 ## What's built
 
@@ -61,7 +61,7 @@ Tools: Python 3.12 venv, Node 24, Homebrew `pmtiles`, `gdal`, `tippecanoe`. Eart
 
 ## Open items
 
-Deploy the site and switch on the monthly update (both wait on account setup, see deploy/README.md); Pashto basemap labels (the OpenStreetMap build has no `name:ps`).
+Switch on the monthly update (needs the Earth Engine service-account secret, deploy/README.md part 3); Pashto basemap labels (the OpenStreetMap build has no `name:ps`).
 
 ## Roadmap progress ([ROADMAP.md](ROADMAP.md))
 
@@ -69,5 +69,5 @@ Deploy the site and switch on the monthly update (both wait on account setup, se
 2. **Guided tour: done.** 6 stops (overview, Kabul dip, Herat and Mazar, Parwan/Bagram, the GDP gap, explore); "Take the tour" in the intro and the header.
 3. **Methods & Data page: done.** `/methods`: sources (from `sources.json`), cleaning, airglow correction, settled areas, two-satellite check, category rule, validation, map display, limitations, and 15 CSV downloads copied byte for byte from the analysis tables (`scripts/export_downloads.py`, checksums in `web/public/data/downloads.json`).
 4. **Monthly auto-update: code ready, waiting on setup.** `.github/workflows/monthly-update.yml` (12th of each month, or on demand): restores `data/raw/` and the tiles from the `data-cache` release, fetches only new months (~0.7 EECU-hours each), rebuilds tables, site data and new map frames, uploads tiles, opens a pull request. The headline comparison is pinned to analysis-v1 by `config.yaml` `provinces.post_end: "2026-10"`; re-running the offline pipeline with the pin reproduces every table byte for byte. Needs only the Earth Engine service-account secret; see [deploy/README.md](deploy/README.md).
-5. **Deploy: tiles live, site waiting on Vercel sign-in.** Tiles published 30 Nov 2026 at https://janmojebrz.github.io/afghanistan-from-space/tiles/ (release `data-cache` holds `tiles.tar` 156 MB and `raw-cache.tar.gz` 311 MB). No credit card anywhere: tiles on GitHub Pages of this repo (range requests and CORS tested), archives as release assets, the site on Vercel Hobby (`NEXT_PUBLIC_TILES_BASE` points the map at Pages). Basemap cut to zoom 11 (210 → 47 MB). Steps: [deploy/README.md](deploy/README.md).
+5. **Deploy: done.** Site live at https://afghanistan-from-space.vercel.app (Vercel Hobby, redeploys on every push to main). Tiles published 30 Nov 2026 at https://janmojebrz.github.io/afghanistan-from-space/tiles/ (release `data-cache` holds `tiles.tar` 156 MB and `raw-cache.tar.gz` 311 MB). No credit card anywhere: tiles on GitHub Pages of this repo (range requests and CORS tested), archives as release assets, the site on Vercel Hobby (`NEXT_PUBLIC_TILES_BASE` points the map at Pages). Basemap cut to zoom 11 (210 → 47 MB). Steps: [deploy/README.md](deploy/README.md).
 6. **Paper draft: done.** [paper/paper.md](paper/paper.md), about 2,700 words with 6 figures and 1 table (about 8 pages), from findings v1 and v2; every number from analysis-v1. Author line is a placeholder. PDF export needs pandoc (not installed).
