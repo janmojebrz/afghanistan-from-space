@@ -37,3 +37,8 @@ credentials.json
 .DS_Store
 .vscode/
 .idea/
+
+# Website: data exported for the site is committed; the basemap extract is not.
+!web/public/data/
+!web/public/data/**
+web/public/tiles/*.pmtiles

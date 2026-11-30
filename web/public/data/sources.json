@@ -1,0 +1,268 @@
+{
+ "sources": [
+  {
+   "id": "vnp46a2",
+   "name": "NASA Black Marble VNP46A2, Collection 2 (Suomi NPP VIIRS, daily night lights)",
+   "url": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VNP46A2",
+   "provider_url": "https://blackmarble.gsfc.nasa.gov/",
+   "license": "NASA open data (no restrictions)",
+   "accessed": "2026-11-29",
+   "used_for": "Night-light radiance, Suomi NPP"
+  },
+  {
+   "id": "vj146a2",
+   "name": "NASA Black Marble VJ146A2, Collection 2 (NOAA-20 VIIRS, daily night lights)",
+   "url": "https://developers.google.com/earth-engine/datasets/catalog/NASA_VIIRS_002_VJ146A2",
+   "provider_url": "https://blackmarble.gsfc.nasa.gov/",
+   "license": "NASA open data (no restrictions)",
+   "accessed": "2026-11-29",
+   "used_for": "Night-light radiance, NOAA-20 (usable from Sep 2019)"
+  },
+  {
+   "id": "ghsl_built",
+   "name": "GHSL built-up surface, epoch 2020 (JRC/GHSL/P2023A/GHS_BUILT_S)",
+   "url": "https://developers.google.com/earth-engine/datasets/catalog/JRC_GHSL_P2023A_GHS_BUILT_S",
+   "provider_url": "https://human-settlement.emergency.copernicus.eu/",
+   "license": "CC BY 4.0 (European Commission JRC)",
+   "accessed": "2026-11-29",
+   "used_for": "Settled-pixel mask (built-up ≥ 5%)"
+  },
+  {
+   "id": "ghsl_smod",
+   "name": "GHSL Degree of Urbanisation (SMOD), epoch 2020 (JRC/GHSL/P2023A/GHS_SMOD_V2-0)",
+   "url": "https://developers.google.com/earth-engine/datasets/catalog/JRC_GHSL_P2023A_GHS_SMOD_V2-0",
+   "provider_url": "https://human-settlement.emergency.copernicus.eu/",
+   "license": "CC BY 4.0 (European Commission JRC)",
+   "accessed": "2026-11-29",
+   "used_for": "Uninhabited desert pixels for the airglow background; Kabul urban area"
+  },
+  {
+   "id": "geoboundaries",
+   "name": "geoBoundaries gbOpen, Afghanistan ADM1 (34 provinces), build 2 Nov 2026",
+   "url": "https://www.geoboundaries.org/api/current/gbOpen/AFG/ADM1/",
+   "provider_url": "https://www.geoboundaries.org/",
+   "license": "Public Domain (per geoBoundaries metadata)",
+   "accessed": "2026-11-29",
+   "used_for": "Province boundaries"
+  },
+  {
+   "id": "fao_gaul",
+   "name": "FAO GAUL 2025, level 1 (FAO/GAUL/2025/level1)",
+   "url": "https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2025_level1",
+   "provider_url": "https://www.fao.org/",
+   "license": "FAO terms of use",
+   "accessed": "2026-11-29",
+   "used_for": "Kabul province outline in the Kabul-only series"
+  },
+  {
+   "id": "worldbank_gdp",
+   "name": "World Bank WDI: GDP, constant 2015 US$ (NY.GDP.MKTP.KD), Afghanistan",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD?locations=AF",
+   "api_url": "https://api.worldbank.org/v2/country/AFG/indicator/NY.GDP.MKTP.KD?format=json&per_page=100",
+   "license": "CC BY 4.0",
+   "accessed": "2026-11-30",
+   "used_for": "GDP comparison"
+  },
+  {
+   "id": "ember",
+   "name": "Ember Yearly Electricity Data (via Our World in Data energy dataset)",
+   "url": "https://ember-energy.org/data/yearly-electricity-data/",
+   "api_url": "https://github.com/owid/energy-data",
+   "license": "CC BY 4.0",
+   "accessed": "2026-11-30",
+   "used_for": "Electricity supply, imports, domestic generation"
+  },
+  {
+   "id": "wfp",
+   "name": "WFP food prices for Afghanistan (HDX)",
+   "url": "https://data.humdata.org/dataset/wfp-food-prices-for-afghanistan",
+   "license": "CC BY-IGO",
+   "accessed": "2026-11-30",
+   "used_for": "Wheat flour and diesel retail prices (Herat, Mazar/Balkh, Kabul)"
+  },
+  {
+   "id": "osm_names",
+   "name": "OpenStreetMap admin_level=4 relations, Afghanistan (name:fa, name:ps)",
+   "url": "https://www.openstreetmap.org/relation/1674803",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors)",
+   "accessed": "2026-11-30",
+   "used_for": "Dari and Pashto province names"
+  },
+  {
+   "id": "protomaps",
+   "name": "Protomaps OpenStreetMap basemap build (self-hosted Afghanistan extract)",
+   "url": "https://maps.protomaps.com/builds/",
+   "license": "ODbL 1.0 (© OpenStreetMap contributors); Protomaps",
+   "accessed": "2026-11-30",
+   "used_for": "Basemap: places, roads, rivers, borders"
+  },
+  {
+   "id": "terrain",
+   "name": "AWS Terrain Tiles (Terrarium encoding), fetched at runtime",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "attribution_url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+   "license": "Open data; attribution per Mapzen/Tilezen joerd attribution list",
+   "accessed": "2026-11-30",
+   "used_for": "3D terrain and hillshading"
+  },
+  {
+   "id": "nca_dabs",
+   "name": "nCa, 9 May 2024: DABS import figures (via TOLOnews)",
+   "url": "https://www.newscentralasia.net/2024/05/09/afghanistan-to-increase-electricity-imports-from-neighboring-countries/",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Electricity imports 1402 (2023/24)"
+  },
+  {
+   "id": "jamestown",
+   "name": "Jamestown Foundation, 28 Oct 2025: Uzbekistan–Afghanistan energy partnership",
+   "url": "https://jamestown.org/uzbekistan-strengthens-energy-partnership-with-afghanistan/",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Uzbek supply 2023"
+  },
+  {
+   "id": "xinhua_solar",
+   "name": "Xinhua via The Star, 2 Aug 2026: solar energy gains ground in Afghanistan",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/08/02/solar-energy-gains-ground-in-afghanistan-amid-persistent-power-shortages",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Off-grid solar (qualitative)"
+  },
+  {
+   "id": "method",
+   "name": "Method, code and frozen results (tag analysis-v1)",
+   "url": "https://github.com/janmojebrz/afghanistan-from-space/tree/analysis-v1",
+   "license": "MIT (code)",
+   "accessed": "2026-11-30",
+   "used_for": "Every derived number"
+  },
+  {
+   "id": "event_E01",
+   "name": "Pajhwok Afghan News, 2016-01-27: Kabul (Uzbek import line cut in Baghlan)",
+   "url": "https://pajhwok.com/2016/01/27/taliban-attack-snaps-power-supply-kabul-uzbekistan",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E01 (2016-01-26 to 2016-02-25)"
+  },
+  {
+   "id": "event_E01b",
+   "name": "RFE/RL, 2016-02-20: Kabul",
+   "url": "https://www.rferl.org/amp/power-to-be-restored-in-kabul/27563661.html",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E01b (2016-01-26 to 2016-02-25)"
+  },
+  {
+   "id": "event_E02",
+   "name": "Asia-Plus, 2016-02-22: Baghlan; Kabul shortage",
+   "url": "https://asiaplus.news/en/2016/02/22/one-more-power-pylon-blown-up-in-northern-afghanistan/",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E02 (2016-02-21 to 2016-02-21)"
+  },
+  {
+   "id": "event_E03",
+   "name": "RFE/RL, 2018-04-21: Kabul (tower in Baghlan)",
+   "url": "https://www.rferl.org/a/taliban-attacks-short-circuit-kabul-power-plays/29173009.html",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E03 (2018-04-14 to 2018-04-15)"
+  },
+  {
+   "id": "event_E04",
+   "name": "Pajhwok Afghan News, 2018-07-19: Herat (Iranian supply)",
+   "url": "https://pajhwok.com/2018/07/19/iran-cuts-short-electricity-supply-afghanistan-ghalib/",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E04 (2018-07-19 to 2018-07-31)"
+  },
+  {
+   "id": "event_E05",
+   "name": "Anadolu Agency, 2021-06-26: Kabul and surrounding areas",
+   "url": "https://aa.com.tr/en/asia-pacific/fierce-clashes-cut-off-power-supply-to-afghan-capital/2286328",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E05 (2021-06-22 to 2021-06-30)"
+  },
+  {
+   "id": "event_E06",
+   "name": "Al Jazeera, 2022-04-30: Kabul and neighbouring provinces (11 provinces)",
+   "url": "https://www.aljazeera.com/news/2022/4/30/blasts-cut-power-to-millions-in-afghanistan-ahead-of-eid",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E06 (2022-04-29 to 2022-05-13)"
+  },
+  {
+   "id": "event_E07",
+   "name": "KabulNow, 2022-11-14: Kabul and 12 neighbouring provinces",
+   "url": "https://kabulnow.com/2022/11/kabul-and-several-provinces-facing-longer-power-outages/",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E07 (2022-11-13 to 2022-11-15)"
+  },
+  {
+   "id": "event_E08",
+   "name": "Kun.uz, 2023-01-23: Afghanistan (Uzbek supply; provinces not named)",
+   "url": "https://kun.uz/en/news/2023/01/23/uzbekistan-to-resume-electricity-supply-to-afghanistan-this-week",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E08 (2023-01-14 to 2023-01-25)"
+  },
+  {
+   "id": "event_E09",
+   "name": "KabulNow, 2023-05-30: Herat city",
+   "url": "https://kabulnow.com/2023/05/iran-reduces-electricity-supply-to-herat-province-amid-border-tensions/",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E09 (2023-05-29 to 2023-06-15)"
+  },
+  {
+   "id": "event_E10",
+   "name": "ThePrint (ANI), 2023-08-13: Herat industrial town",
+   "url": "https://theprint.in/world/afghanistan-herat-witnesses-70-pc-decline-in-manufacturing-activities-due-to-power-shortage/1712636",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E10 (2023-08-06 to 2023-08-31)"
+  },
+  {
+   "id": "event_E11",
+   "name": "Kun.uz, 2024-12-16: 14 provinces on Uzbek/Turkmen imports",
+   "url": "https://kun.uz/en/news/2024/12/16/afghanistans-power-supply-restored-with-resumption-of-imports-from-uzbekistan-and-turkmenistan",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E11 (2024-12-01 to 2024-12-16)"
+  },
+  {
+   "id": "event_E12",
+   "name": "KabulNow, 2025-10-20: 11 provinces including Kabul",
+   "url": "https://kabulnow.com/2025/10/afghanistan-plunged-into-darkness-as-power-outage-persists-across-11-provinces/",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E12 (2025-10-16 to 2025-10-21)"
+  },
+  {
+   "id": "event_E13",
+   "name": "Caliber.az, 2026-01-23: Provinces on the Uzbek 220 kV line",
+   "url": "https://caliber.az/en/post/severe-weather-disrupts-electricity-imports-from-uzbekistan-to-afghanistan",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E13 (2026-01-15 to 2026-01-31)"
+  },
+  {
+   "id": "event_E14",
+   "name": "Trend News Agency, 2026-08-31: 7 northern and western provinces (Turkmen supply)",
+   "url": "https://www.trend.az/casia/turkmenistan/4219128.html",
+   "license": "News article (cited, not redistributed)",
+   "accessed": "2026-11-30",
+   "used_for": "Power-supply event E14 (2026-08-31 to 2026-09-07)"
+  }
+ ],
+ "considered_not_used": [
+  {
+   "name": "NOAA/EOG VIIRS monthly composites (stray-light corrected)",
+   "url": "https://eogdata.mines.edu/products/vnl/",
+   "why": "NOAA-20 Black Marble (VJ146A2) was available in Earth Engine, so EOG was not needed"
+  }
+ ]
+}

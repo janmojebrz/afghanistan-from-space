@@ -1,0 +1,16 @@
+{
+ "baseline_window": "Aug 2020\u2013Jul 2021",
+ "post_window": "Nov 2025\u2013Oct 2026",
+ "national_pct_snpp": 24.2297,
+ "national_pct_noaa20": 15.7958,
+ "relative_drift_pct_per_year": 1.5642,
+ "category_counts": {
+  "measurable brighter": 25,
+  "no clear change": 4,
+  "not measurable": 4,
+  "measurable darker": 1
+ },
+ "analysis_tag": "analysis-v1",
+ "repo": "https://github.com/janmojebrz/afghanistan-from-space",
+ "findings": "https://github.com/janmojebrz/afghanistan-from-space/blob/analysis-v1/docs/findings_v2.md"
+}
