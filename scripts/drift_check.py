@@ -61,6 +61,9 @@ def main():
                                                          a.offline, q, thr)
     n_months, n_monthly, n_area, n_bgraw = sensor_tables(ncfg, project, n_start, a.offline, q, thr)
     end = min(s_months[-1], n_months[-1])
+    n_monthly_all = n_monthly[n_monthly["month"] <= f"{end:%Y-%m}"]  # full series for the charts
+    if pc.get("post_end"):  # comparison and drift pinned (config provinces.post_end)
+        end = min(end, parse_month(pc["post_end"]))
     s_monthly = s_monthly[s_monthly["month"] <= f"{end:%Y-%m}"]
     n_monthly = n_monthly[n_monthly["month"] <= f"{end:%Y-%m}"]
     s_bg, n_bg = background.monthly_background(s_bgraw), background.monthly_background(n_bgraw)
@@ -139,7 +142,7 @@ def main():
 
     proc, out = REPO_ROOT / cfg["paths"]["processed"], REPO_ROOT / cfg["paths"]["out"]
     cls.to_csv(proc / "provinces_settled_change_two_satellites.csv", index=False)
-    events.add_outage_flag(n_monthly).to_csv(proc / "provinces_settled_monthly_noaa20.csv", index=False)  # built-up >= main threshold
+    events.add_outage_flag(n_monthly_all).to_csv(proc / "provinces_settled_monthly_noaa20.csv", index=False)  # built-up >= main threshold
     n_bgraw.to_csv(proc / "background_monthly_noaa20.csv", index=False)
     ratio.to_csv(proc / "drift_national_ratio_monthly.csv", index=False)
     summary.to_csv(proc / "drift_summary.csv", index=False)

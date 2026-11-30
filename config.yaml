@@ -59,7 +59,9 @@ provinces:
   months_per_request: 6
   cache_dir: data/raw/ee_cache/provinces
   baseline: ["2020-08", "2021-07"]         # inclusive
-  post_months: 12                          # latest N complete months
+  post_months: 12                          # latest N complete months (up to post_end)
+  post_end: "2026-10"                      # pins the comparison to tag analysis-v1; null = latest month.
+                                           # New months still extend the monthly series, charts and map.
   min_paired_months: 9                     # per window, else insufficient_data
   min_signal: 0.1                          # baseline background-adjusted mean (nW/cm²/sr) needed for a % change
 

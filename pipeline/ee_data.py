@@ -17,9 +17,12 @@ Per month and area:
 from __future__ import annotations
 
 import calendar
+import json
+import os
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 import pandas as pd
 
@@ -27,6 +30,11 @@ import pandas as pd
 def init_ee(project: str):
     import ee
 
+    key_file = os.environ.get("EE_KEY_FILE")  # service-account JSON key, used by the monthly GitHub Action
+    if key_file:
+        email = json.loads(Path(key_file).read_text())["client_email"]
+        ee.Initialize(ee.ServiceAccountCredentials(email, key_file), project=project)
+        return ee
     ee.Authenticate()  # reuses saved credentials; opens a browser only the first time
     ee.Initialize(project=project)
     return ee

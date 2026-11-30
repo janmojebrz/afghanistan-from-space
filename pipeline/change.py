@@ -53,10 +53,13 @@ def _boot_ci(b: np.ndarray, p: np.ndarray, n_boot: int, seed: int = 0):
 
 def baseline_vs_post(monthly: pd.DataFrame, areas: pd.Series, background: pd.Series,
                      baseline: list[str], post_months: int, min_paired: int,
-                     min_signal: float, n_boot: int = 2000, too_small: list[str] | None = None):
+                     min_signal: float, n_boot: int = 2000, too_small: list[str] | None = None,
+                     post_end: str | None = None):
     """`areas` weights the national total (province area, or settled area for
     the settled variant). Provinces in `too_small` get status too_small."""
     """Return (per-province summary incl. NATIONAL row, national dict, windows)."""
+    if post_end:  # comparison pinned to a fixed last month (config provinces.post_end)
+        monthly = monthly[monthly["month"] <= post_end]
     all_months = sorted(monthly["month"].unique())
     post = all_months[-post_months:]
     base = [m for m in all_months if baseline[0] <= m <= baseline[1]]

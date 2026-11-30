@@ -43,6 +43,7 @@ def windows(cfg):
     months = sorted(m.unique())
     b0, b1 = cfg["provinces"]["baseline"]
     base = [x for x in months if b0 <= x <= b1]
+    months = [x for x in months if not cfg["provinces"].get("post_end") or x <= cfg["provinces"]["post_end"]]
     post = months[-cfg["provinces"]["post_months"]:]
     return base, post
 

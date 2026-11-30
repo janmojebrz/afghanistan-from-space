@@ -59,10 +59,12 @@ Tools: Python 3.12 venv, Node 24, Homebrew `pmtiles`, `gdal`, `tippecanoe`. Eart
 
 ## Open items
 
-Deploy the site (needs about 320 MB of static tiles hosted); Pashto basemap labels (the OpenStreetMap build has no `name:ps`); a monthly update job (new months, tiles, site data).
+Deploy the site and switch on the monthly update (both wait on account setup, see deploy/README.md); Pashto basemap labels (the OpenStreetMap build has no `name:ps`).
 
 ## Roadmap progress ([ROADMAP.md](ROADMAP.md))
 
 1. **Night-lights redesign: done.** Built from the existing GeoTIFFs, no Earth Engine. The display is not limited to the settled mask (the GeoTIFFs were never masked, so this cost 0 compute hours).
 2. **Guided tour: done.** 6 stops (overview, Kabul dip, Herat and Mazar, Parwan/Bagram, the GDP gap, explore); "Take the tour" in the intro and the header.
 3. **Methods & Data page: done.** `/methods`: sources (from `sources.json`), cleaning, airglow correction, settled areas, two-satellite check, category rule, validation, map display, limitations, and 15 CSV downloads copied byte for byte from the analysis tables (`scripts/export_downloads.py`, checksums in `web/public/data/downloads.json`).
+4. **Monthly auto-update: code ready, waiting on setup.** `.github/workflows/monthly-update.yml` (12th of each month, or on demand): restores `data/raw/` from R2, fetches only new months (~0.7 EECU-hours each), rebuilds tables, site data and new map frames, uploads tiles, opens a pull request. The headline comparison is pinned to analysis-v1 by `config.yaml` `provinces.post_end: "2026-10"`; re-running the offline pipeline with the pin reproduces every table byte for byte. Needs the Earth Engine service account and R2 secrets in [deploy/README.md](deploy/README.md).
+5. **Deploy: code ready, waiting on sign-ins.** Tiles and pipeline cache on Cloudflare R2, the site on Vercel (`NEXT_PUBLIC_TILES_BASE` points the map at R2). Steps: [deploy/README.md](deploy/README.md).

@@ -48,7 +48,12 @@ def main():
     items = []
     for group, src, desc in FILES:
         dst = OUT / src.name
-        shutil.copyfile(src, dst)
+        if src.exists():
+            shutil.copyfile(src, dst)
+        elif dst.exists():  # e.g. findings-v2 tables not rebuilt by the monthly update: keep the published copy
+            print(f"  {src.name}: source not rebuilt, keeping the published copy")
+        else:
+            sys.exit(f"missing {src}")
         with open(dst, newline="", encoding="utf-8") as f:
             rows = sum(1 for _ in csv.reader(f)) - 1
         items.append({"group": group, "file": src.name, "url": f"/data/csv/{src.name}", "description": desc,

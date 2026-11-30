@@ -86,7 +86,8 @@ def main():
 
     pc = cfg["provinces"]
     summary, national, windows = change.baseline_vs_post(
-        monthly, areas, bg, pc["baseline"], pc["post_months"], pc["min_paired_months"], pc["min_signal"])
+        monthly, areas, bg, pc["baseline"], pc["post_months"], pc["min_paired_months"], pc["min_signal"],
+        post_end=pc.get("post_end"))
     yoy = change.year_over_year(monthly, bg)
     summary.to_csv(proc / "provinces_change.csv", index=False)
     yoy.to_csv(proc / "provinces_yoy.csv", index=False)
@@ -117,7 +118,8 @@ def run_settled(cfg, a, project, start, end, g, bg, proc, out):
         ar = area[area["built_threshold"] == t].set_index("province")
         small = ar.index[ar["settled_pixels"] < sc["min_pixels"]].tolist()
         results[t] = change.baseline_vs_post(m, ar["settled_km2"], bg, pc["baseline"], pc["post_months"],
-                                             pc["min_paired_months"], pc["min_signal"], too_small=small)
+                                             pc["min_paired_months"], pc["min_signal"], too_small=small,
+                                             post_end=pc.get("post_end"))
     main = sc["main_threshold"]
     summary, national, windows = results[main]
     ar = area[area["built_threshold"] == main].set_index("province")

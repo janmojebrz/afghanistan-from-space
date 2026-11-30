@@ -1,0 +1,101 @@
+# Monthly update: fetch the newest month(s) of night lights from Earth Engine, rebuild the
+# monthly tables, site data and map frames, upload new map tiles, and open a pull request.
+#
+# The headline comparison stays pinned to tag analysis-v1 (config.yaml provinces.post_end), so
+# a run only extends the monthly series, charts and the map. Nothing reaches the site until the
+# pull request is merged. Expected Earth Engine use: about 0.7 EECU-hours per new month.
+#
+# Needs these repository secrets (Settings → Secrets and variables → Actions):
+#   EE_SERVICE_ACCOUNT_KEY   JSON key of an Earth Engine service account in project afghanistan-516220
+#   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
+#                            Cloudflare R2 bucket that stores the pipeline cache and the map tiles
+# and "Allow GitHub Actions to create and approve pull requests" (Settings → Actions → General).
+
+name: Monthly update
+
+on:
+  schedule:
+    - cron: "0 6 12 * *"   # 06:00 UTC on the 12th: NASA's daily data reach month end with a lag
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: monthly-update
+  cancel-in-progress: false
+
+env:
+  EE_PROJECT: afghanistan-516220
+  PMTILES_VERSION: "1.31.2"
+  AWS_DEFAULT_REGION: auto
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  R2: --endpoint-url https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          sudo apt-get update -q && sudo apt-get install -y -q gdal-bin
+          curl -fsSL -o pmtiles.tgz "https://github.com/protomaps/go-pmtiles/releases/download/v${PMTILES_VERSION}/go-pmtiles_${PMTILES_VERSION}_Linux_x86_64.tar.gz"
+          tar -xzf pmtiles.tgz pmtiles && sudo mv pmtiles /usr/local/bin/ && rm pmtiles.tgz
+          pmtiles version
+
+      - name: Earth Engine key
+        env:
+          KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+        run: |
+          printf '%s' "$KEY" > "$RUNNER_TEMP/ee-key.json"
+          echo "EE_KEY_FILE=$RUNNER_TEMP/ee-key.json" >> "$GITHUB_ENV"
+
+      - name: Restore pipeline cache from R2
+        run: aws s3 sync $R2 "s3://${{ secrets.R2_BUCKET }}/pipeline/raw/" data/raw/ --no-progress --exclude "events/*"
+
+      - name: Fetch new months and rebuild tables
+        run: |
+          python scripts/provinces.py --settled
+          python scripts/drift_check.py
+          python scripts/validate.py --no-download
+          python -m pipeline.ntl_frames
+          python scripts/make_ntl_tiles.py --new
+          python -m pipeline.web_export
+          python scripts/export_downloads.py
+
+      - name: Save pipeline cache and new tiles to R2
+        run: |
+          aws s3 sync $R2 data/raw/ "s3://${{ secrets.R2_BUCKET }}/pipeline/raw/" --no-progress --exclude "events/*"
+          aws s3 sync $R2 web/public/tiles/ntl/ "s3://${{ secrets.R2_BUCKET }}/tiles/ntl/" --no-progress --size-only
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- web/public/data; then echo "No new data."; exit 0; fi
+          latest=$(python -c "import json;print(json.load(open('web/public/data/ntl_frames.json'))['frames'][-1]['id'])")
+          branch="auto/update-$latest"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add web/public/data
+          git commit -m "Monthly update: data through $latest"
+          git push -f -u origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --base main --head "$branch" \
+            --title "Monthly update: data through $latest" \
+            --body "Automatic monthly update (workflow run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Adds new months to the monthly series, charts and night-lights map. The headline comparison stays pinned to analysis-v1. New map tiles are already uploaded to R2; merging publishes the data."
+
+      - name: Remove key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/ee-key.json"
